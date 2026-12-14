@@ -9,40 +9,51 @@
 }
 
 :root {
-  --bg: #f6f8fb;
+  --bg: #f3f6fb;
   --surface: #ffffff;
-  --surface-elevated: #eef2f7;
-  --border: #d7e0eb;
+  --surface-elevated: #eaf0f8;
+  --border: #d5dfec;
   --text: #0f172a;
   --muted: #475569;
   --accent: #0d9488;
   --accent-fg: #ffffff;
   --accent-soft: rgba(13, 148, 136, 0.12);
-  --highlight: #b45309;
+  --highlight: #d97706;
+  --flame: #f97316;
   --success: #15803d;
   --danger: #dc2626;
+  --grid-dot: rgba(15, 23, 42, 0.065);
 }
 
 .dark {
-  --bg: #0b0f14;
-  --surface: #121923;
-  --surface-elevated: #182230;
-  --border: #1e2937;
-  --text: #e8eef5;
-  --muted: #8a97a8;
+  --bg: #070a0f;
+  --surface: #0f1620;
+  --surface-elevated: #16202e;
+  --border: #1e2c3f;
+  --text: #ebf1f8;
+  --muted: #8a99ad;
   --accent: #2dd4bf;
-  --accent-fg: #0b0f14;
-  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-fg: #061014;
+  --accent-soft: rgba(45, 212, 191, 0.13);
   --highlight: #f5b642;
+  --flame: #ff7a1a;
   --success: #4ade80;
   --danger: #f87171;
+  --grid-dot: rgba(148, 163, 184, 0.08);
 }
 
 body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Lightweight GPU-friendly architectural dot plane (zero JS cost) */
+.ns-bg-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 h1, h2, h3, h4, .font-display {
@@ -59,17 +70,87 @@ code, pre, .font-mono {
   word-spacing: 0.12em;
 }
 
-/* Subtle notebook card hover glow */
+/* Dimensional card with GPU-only transform & subtle top rim highlight */
 .ns-card {
-  background-color: var(--surface);
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-elevated) 45%, var(--surface)) 0%,
+    var(--surface) 100%
+  );
   border: 1px solid var(--border);
-  border-radius: 1.125rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .ns-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-  box-shadow: 0 0 28px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 18px 38px -18px color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.6)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 3D Perspective Tilt Card (driven via rAF CSS vars, zero React re-renders) */
+.ns-tilt {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  will-change: transform;
+}
+
+.ns-tilt-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+/* Duolingo-style GPU-only flame pulse (transform + opacity only) */
+@keyframes nsFlameFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+@keyframes nsSparkRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.15);
+  }
+}
+
+.ns-flame-anim {
+  animation: nsFlameFloat 2.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ns-spark-1 {
+  animation: nsSparkRise 1.8s ease-out infinite;
+}
+.ns-spark-2 {
+  animation: nsSparkRise 2.2s ease-out 0.5s infinite;
+}
+.ns-spark-3 {
+  animation: nsSparkRise 2s ease-out 1s infinite;
 }
 
 /* Custom calm scrollbar */
@@ -92,5 +173,8 @@ code, pre, .font-mono {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .ns-tilt {
+    transform: none !important;
   }
 }

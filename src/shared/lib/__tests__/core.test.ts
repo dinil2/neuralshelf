@@ -4,6 +4,7 @@ import { validateLessonBlocks } from "../../types/blocks";
 import { calculateNextReview } from "../sm2";
 import { groupBooksByStage, sortBooksForRoadmap } from "../pathOrdering";
 import { parseYouTubeVideoId } from "../youtube";
+import { computeStreakSummary } from "../streak";
 
 describe("chapterDetector", () => {
   it("uses PDF outline when valid chapter entries exist", () => {
@@ -117,5 +118,55 @@ describe("parseYouTubeVideoId", () => {
     expect(parseYouTubeVideoId("https://www.youtube.com/shorts/dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
     expect(parseYouTubeVideoId("https://www.youtube.com/embed/aircAruvnKk")).toBe("aircAruvnKk");
     expect(parseYouTubeVideoId("not-a-valid-url")).toBeNull();
+  });
+});
+
+describe("computeStreakSummary (Duolingo-style streak & milestones)", () => {
+  const refDate = new Date("2026-12-14T12:00:00Z");
+
+  it("lights a 1-day streak on arrival and builds a 7-day rolling strip", () => {
+    const summary = computeStreakSummary(["2026-12-14"], refDate);
+    expect(summary.streakCount).toBe(1);
+    expect(summary.consecutiveDays).toBe(1);
+    expect(summary.weekDays).toHaveLength(7);
+    expect(summary.weekDays[6].isToday).toBe(true);
+    expect(summary.weekDays[6].active).toBe(true);
+    expect(summary.nextMilestone).toBe(5);
+    expect(summary.daysToNext).toBe(4);
+    expect(summary.isMilestoneHit).toBe(false);
+  });
+
+  it("triggers milestone tiers at 5, 10, 30, 50, and 100 days", () => {
+    const makeDays = (count: number) =>
+      Array.from({ length: count }, (_, idx) => {
+        const d = new Date(refDate);
+        d.setUTCDate(d.getUTCDate() - idx);
+        return d.toISOString().slice(0, 10);
+      });
+
+    const d5 = computeStreakSummary(makeDays(5), refDate);
+    expect(d5.isMilestoneHit).toBe(true);
+    expect(d5.currentTier.days).toBe(5);
+    expect(d5.nextMilestone).toBe(10);
+
+    const d10 = computeStreakSummary(makeDays(10), refDate);
+    expect(d10.isMilestoneHit).toBe(true);
+    expect(d10.currentTier.days).toBe(10);
+    expect(d10.nextMilestone).toBe(30);
+
+    const d30 = computeStreakSummary(makeDays(30), refDate);
+    expect(d30.isMilestoneHit).toBe(true);
+    expect(d30.currentTier.days).toBe(30);
+    expect(d30.nextMilestone).toBe(50);
+
+    const d50 = computeStreakSummary(makeDays(50), refDate);
+    expect(d50.isMilestoneHit).toBe(true);
+    expect(d50.currentTier.days).toBe(50);
+    expect(d50.nextMilestone).toBe(100);
+
+    const d100 = computeStreakSummary(makeDays(100), refDate);
+    expect(d100.isMilestoneHit).toBe(true);
+    expect(d100.currentTier.days).toBe(100);
+    expect(d100.nextMilestone).toBeNull();
   });
 });

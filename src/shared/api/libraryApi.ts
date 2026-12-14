@@ -189,6 +189,40 @@ export async function recordStudyActivity(xpGain: number): Promise<void> {
   });
 }
 
+/**
+ * Ensures visiting the app today lights up today's Duolingo-style streak flame
+ * and grants a +10 XP daily check-in bonus once per day.
+ */
+export async function recordDailyVisit(): Promise<{
+  isFirstVisitToday: boolean;
+  activeDays: string[];
+}> {
+  const user = await getCurrentUser();
+  if (!user) return { isFirstVisitToday: false, activeDays: [] };
+  const today = new Date().toISOString().slice(0, 10);
+  const existing = await fetchUserPreferences();
+  const prevDays = existing?.active_days ?? [];
+
+  if (prevDays.includes(today)) {
+    return { isFirstVisitToday: false, activeDays: prevDays };
+  }
+
+  const nextDays = [...prevDays, today];
+  const nextXp = (existing?.xp_total ?? 0) + 10;
+  const nextLevel = Math.floor(nextXp / 250) + 1;
+
+  await supabase.from("user_preferences").upsert({
+    user_id: user.id,
+    xp_total: nextXp,
+    level: nextLevel,
+    active_days: nextDays,
+    last_study_date: today,
+    updated_at: new Date().toISOString(),
+  });
+
+  return { isFirstVisitToday: true, activeDays: nextDays };
+}
+
 export async function fetchConcepts(): Promise<Concept[]> {
   const { data, error } = await supabase
     .from("concepts")

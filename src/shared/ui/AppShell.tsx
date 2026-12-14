@@ -1,13 +1,17 @@
-import React from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { motion } from "framer-motion";
 import {
   BookOpen,
   Bookmark,
   CheckCircle2,
   Compass,
+  Flame,
   Home,
   Layers,
   LogOut,
+  Menu,
   Moon,
   Network,
   Search,
@@ -15,12 +19,22 @@ import {
   Sparkles,
   Sun,
   Upload,
+  User,
+  X,
   Youtube,
 } from "lucide-react";
 import { useReaderStore } from "@/shared/store/useReaderStore";
 import { supabase } from "@/shared/lib/supabase";
+import {
+  fetchUserPreferences,
+  getCurrentUser,
+  recordDailyVisit,
+} from "@/shared/api/libraryApi";
+import { computeStreakSummary } from "@/shared/lib/streak";
 import { CommandPalette } from "./CommandPalette";
 import { FloatingTutorWidget } from "@/features/tutor/FloatingTutorWidget";
+import { ProfileModal } from "@/features/profile/ProfileModal";
+import { StreakCelebrationModal } from "@/features/streak/StreakCelebrationModal";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: Home },
@@ -37,23 +51,94 @@ const NAV_ITEMS = [
 ];
 
 export const AppShell: React.FC = () => {
+  const location = useLocation();
+  const queryClient = useQueryClient();
+
   const theme = useReaderStore((s) => s.theme);
   const toggleTheme = useReaderStore((s) => s.toggleTheme);
+  const reduceMotion = useReaderStore((s) => s.reduceMotion);
   const setCommandPaletteOpen = useReaderStore((s) => s.setCommandPaletteOpen);
+
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [streakOpen, setStreakOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const { data: user } = useQuery({
+    queryKey: ["current-user"],
+    queryFn: getCurrentUser,
+  });
+  const { data: prefs } = useQuery({
+    queryKey: ["preferences"],
+    queryFn: fetchUserPreferences,
+  });
+
+  // Record daily visit & auto-open Duolingo-style Fire Streak modal once per day on arrival
+  useEffect(() => {
+    let mounted = true;
+    const today = new Date().toISOString().slice(0, 10);
+    const seenKey = `ns-streak-popup-${today}`;
+
+    recordDailyVisit()
+      .then(() => {
+        if (!mounted) return;
+        void queryClient.invalidateQueries({ queryKey: ["preferences"] });
+        if (!localStorage.getItem(seenKey)) {
+          localStorage.setItem(seenKey, "1");
+          setStreakOpen(true);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      mounted = false;
+    };
+  }, [queryClient]);
+
+  // Listen for custom event from HomePage streak pill
+  useEffect(() => {
+    const onOpenStreak = () => setStreakOpen(true);
+    window.addEventListener("ns:open-streak", onOpenStreak);
+    return () => window.removeEventListener("ns:open-streak", onOpenStreak);
+  }, []);
+
+  const streak = useMemo(
+    () => computeStreakSummary(prefs?.active_days ?? []),
+    [prefs?.active_days]
+  );
+
+  const userInitial = ((user?.email ?? "N")[0] ?? "N").toUpperCase();
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
   };
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg)] text-[var(--text)]">
+    <div className="min-h-screen flex bg-[var(--bg)] ns-bg-grid text-[var(--text)] relative">
+      {/* Lightweight GPU-only Ambient Depth Planes (zero CPU cost) */}
+      <div
+        className="pointer-events-none fixed -top-36 -left-24 w-[420px] h-[420px] rounded-full opacity-35 blur-3xl z-0"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%)",
+        }}
+      />
+      <div
+        className="pointer-events-none fixed bottom-0 right-0 w-[380px] h-[380px] rounded-full opacity-25 blur-3xl z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%)",
+        }}
+      />
+
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 border-r border-[var(--border)] bg-[var(--surface)]/70 backdrop-blur-md fixed inset-y-0 left-0 z-30">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 border-r border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl fixed inset-y-0 left-0 z-30">
         <div className="p-5 flex items-center justify-between border-b border-[var(--border)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[var(--accent)]/15 border border-[var(--accent)]/40 flex items-center justify-center text-[var(--accent)] font-display font-bold">
-              N
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="NeuralShelf"
+              className="w-8 h-8 rounded-xl shadow-sm"
+            />
             <div>
               <div className="font-display font-bold text-base tracking-tight leading-none">
                 NeuralShelf
@@ -63,13 +148,23 @@ export const AppShell: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Mini Duolingo Fire Badge in Sidebar Header */}
+          <button
+            onClick={() => setStreakOpen(true)}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--flame)]/15 border border-[var(--flame)]/35 text-[var(--flame)] font-mono font-bold text-xs hover:scale-105 transition-transform cursor-pointer"
+            title="View your Duolingo-style study streak"
+          >
+            <Flame className="w-3.5 h-3.5 fill-current" />
+            <span>{streak.streakCount}</span>
+          </button>
         </div>
 
         {/* Cmd+K Search Trigger */}
         <div className="px-4 pt-4 pb-2">
           <button
             onClick={() => setCommandPaletteOpen(true)}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs text-[var(--muted)] hover:border-[var(--accent)]/50 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--bg)]/80 border border-[var(--border)] text-xs text-[var(--muted)] hover:border-[var(--accent)]/50 transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <Search className="w-3.5 h-3.5" />
@@ -90,21 +185,45 @@ export const AppShell: React.FC = () => {
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  `relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                      : "text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-elevated)]"
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-elevated)]/60"
                   }`
                 }
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.label}</span>
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        layoutId="sidebar-active-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/30 -z-10"
+                      />
+                    )}
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </>
+                )}
               </NavLink>
             );
           })}
         </nav>
 
+        {/* Bottom Dock: Round Profile Avatar BEFORE Theme Toggle + Sign Out */}
         <div className="p-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
+          <button
+            onClick={() => setProfileOpen(true)}
+            className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[var(--accent)] to-sky-500 p-[1.5px] shrink-0 hover:scale-105 transition-transform cursor-pointer shadow-sm"
+            title="Open your Profile & Stats"
+            aria-label="Open Profile"
+          >
+            <span className="w-full h-full rounded-full bg-[var(--surface)] flex items-center justify-center font-display font-bold text-xs text-[var(--accent)]">
+              {userInitial || <User className="w-4 h-4" />}
+            </span>
+            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[var(--success)] ring-2 ring-[var(--surface)]" />
+          </button>
+
           <button
             onClick={toggleTheme}
             className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
@@ -113,10 +232,12 @@ export const AppShell: React.FC = () => {
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             {theme === "dark" ? "Light" : "Dark"}
           </button>
+
           <button
             onClick={handleSignOut}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-[var(--muted)] hover:text-[var(--danger)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
+            className="flex items-center justify-center p-2 rounded-xl text-xs font-medium text-[var(--muted)] hover:text-[var(--danger)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
             title="Sign out"
+            aria-label="Sign out"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -124,45 +245,116 @@ export const AppShell: React.FC = () => {
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-30 h-14 px-4 flex items-center justify-between bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--border)]">
+      <header className="lg:hidden fixed top-0 inset-x-0 z-30 h-14 px-3.5 flex items-center justify-between bg-[var(--surface)]/90 backdrop-blur-xl border-b border-[var(--border)]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[var(--accent)]/15 border border-[var(--accent)]/40 flex items-center justify-center text-[var(--accent)] font-display font-bold text-sm">
-            N
-          </div>
+          <img src="/favicon.svg" alt="NeuralShelf" className="w-7 h-7 rounded-lg" />
           <span className="font-display font-bold text-sm">NeuralShelf</span>
         </div>
-        <div className="flex items-center gap-2">
+
+        <div className="flex items-center gap-1.5">
+          {/* Mobile Fire Streak Pill */}
+          <button
+            onClick={() => setStreakOpen(true)}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--flame)]/15 border border-[var(--flame)]/35 text-[var(--flame)] font-mono font-bold text-xs cursor-pointer"
+            aria-label="Open streak"
+          >
+            <Flame className="w-3.5 h-3.5 fill-current" />
+            <span>{streak.streakCount}</span>
+          </button>
+
           <button
             onClick={() => setCommandPaletteOpen(true)}
-            className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--text)]"
+            className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
             aria-label="Search"
           >
             <Search className="w-4 h-4" />
           </button>
+
+          {/* Round Profile Icon BEFORE Theme Button */}
+          <button
+            onClick={() => setProfileOpen(true)}
+            className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--accent)] to-sky-500 p-[1.5px] flex items-center justify-center cursor-pointer"
+            aria-label="Open Profile"
+            title="Profile"
+          >
+            <span className="w-full h-full rounded-full bg-[var(--surface)] flex items-center justify-center font-display font-bold text-xs text-[var(--accent)]">
+              {userInitial}
+            </span>
+          </button>
+
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--text)]"
+            className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+
+          <button
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 lg:pl-64 pt-14 lg:pt-0 pb-20 lg:pb-10 min-w-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-          <Outlet />
+      {/* Mobile Full Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-40 pt-14 bg-black/60 backdrop-blur-xs"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            className="bg-[var(--surface)] border-b border-[var(--border)] px-4 py-3 grid grid-cols-2 gap-1.5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === "/"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium ${
+                      isActive
+                        ? "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30"
+                        : "text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-elevated)]"
+                    }`
+                  }
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </div>
         </div>
+      )}
+
+      {/* Main Content with GPU-only Route Entrance Choreography */}
+      <main className="relative z-10 flex-1 lg:pl-64 pt-14 lg:pt-0 pb-20 lg:pb-10 min-w-0">
+        <motion.div
+          key={location.pathname}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8"
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] flex justify-around py-2 px-1">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-xl border-t border-[var(--border)] flex justify-around py-2 px-1">
         {[
           { to: "/", label: "Home", icon: Home },
           { to: "/roadmap", label: "Path", icon: Compass },
           { to: "/library", label: "Books", icon: BookOpen },
-          { to: "/review", label: "Review", icon: Layers },
+          { to: "/notes", label: "Notes", icon: Bookmark },
           { to: "/videos", label: "YT", icon: Youtube },
         ].map((item) => {
           const Icon = item.icon;
@@ -172,13 +364,23 @@ export const AppShell: React.FC = () => {
               to={item.to}
               end={item.to === "/"}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-medium ${
+                `relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-medium ${
                   isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"
                 }`
               }
             >
-              <Icon className="w-4 h-4" />
-              <span>{item.label}</span>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobile-active-pill"
+                      className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] -z-10"
+                    />
+                  )}
+                  <Icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                </>
+              )}
             </NavLink>
           );
         })}
@@ -186,6 +388,16 @@ export const AppShell: React.FC = () => {
 
       <CommandPalette />
       <FloatingTutorWidget />
+      <ProfileModal
+        open={profileOpen}
+        onClose={() => setProfileOpen(false)}
+        onOpenStreak={() => setStreakOpen(true)}
+      />
+      <StreakCelebrationModal
+        open={streakOpen}
+        onClose={() => setStreakOpen(false)}
+        activeDays={prefs?.active_days ?? []}
+      />
     </div>
   );
 };

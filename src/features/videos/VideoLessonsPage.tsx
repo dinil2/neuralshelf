@@ -6,6 +6,7 @@ import {
   Clock,
   Eye,
   FileText,
+  FileUp,
   Focus,
   Link2,
   Loader2,
@@ -185,8 +186,18 @@ export const VideoLessonsPage: React.FC = () => {
     setSavingNote(true);
     try {
       await updateYouTubeLesson(activeVideo.id, { notes: noteDraft });
+      if (noteDraft.trim()) {
+        await createNote({
+          kind: "video_note",
+          blockId: activeVideo.id,
+          highlightText: activeVideo.title,
+          content: noteDraft.trim(),
+          color: "#2DD4BF",
+        });
+        await queryClient.invalidateQueries({ queryKey: ["notes-all"] });
+      }
       await queryClient.invalidateQueries({ queryKey: ["youtube-lessons"] });
-      showToast("Manual notes saved to DB.");
+      showToast("Saved & synced to Notes tab!");
     } finally {
       setSavingNote(false);
     }
@@ -453,18 +464,38 @@ export const VideoLessonsPage: React.FC = () => {
                       {aiError}
                     </div>
                   )}
-                  <button
-                    onClick={() => void handleGenerateAiNotes()}
-                    disabled={!transcriptInput.trim() || generatingNotes}
-                    className="px-4 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-40 cursor-pointer"
-                  >
-                    {generatingNotes ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <Sparkles className="w-4 h-4" />
-                    )}
-                    {generatingNotes ? "Generating Full Study Notes..." : "Generate Full AI Notes & Save to Notes Tab"}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => void handleGenerateAiNotes()}
+                      disabled={!transcriptInput.trim() || generatingNotes}
+                      className="px-4 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-40 cursor-pointer"
+                    >
+                      {generatingNotes ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Sparkles className="w-4 h-4" />
+                      )}
+                      {generatingNotes ? "Generating Full Study Notes..." : "Generate Full AI Notes & Save to Notes Tab"}
+                    </button>
+
+                    <label className="px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                      <FileUp className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      Upload Transcript / Note (.txt/.md)
+                      <input
+                        type="file"
+                        accept=".txt,.md,.markdown,.srt,.vtt,text/plain"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const f = e.target.files?.[0];
+                          if (!f) return;
+                          const txt = await f.text();
+                          setTranscriptInput(txt);
+                          showToast(`Loaded "${f.name}" — click Generate or save directly!`);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                  </div>
 
                   {activeVideo.ai_notes && (
                     <div className="mt-3 p-4 sm:p-5 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2 max-h-96 overflow-y-auto">
@@ -477,13 +508,41 @@ export const VideoLessonsPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="flex justify-end">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="px-3 py-1 rounded-lg bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)]/50 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
+                      <FileUp className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      Upload Note File (.md/.txt)
+                      <input
+                        type="file"
+                        accept=".txt,.md,.markdown,text/plain"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const f = e.target.files?.[0];
+                          if (!f || !activeVideo) return;
+                          const txt = await f.text();
+                          if (!txt.trim()) return;
+                          setNoteDraft(txt);
+                          await updateYouTubeLesson(activeVideo.id, { notes: txt });
+                          await createNote({
+                            kind: "video_note",
+                            blockId: activeVideo.id,
+                            highlightText: activeVideo.title,
+                            content: txt.trim(),
+                            color: "#2DD4BF",
+                          });
+                          await queryClient.invalidateQueries({ queryKey: ["youtube-lessons"] });
+                          await queryClient.invalidateQueries({ queryKey: ["notes-all"] });
+                          showToast("Uploaded video note & saved to Notes tab!");
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
                     <button
                       onClick={() => void handleSaveNotes()}
                       disabled={savingNote}
                       className="px-3 py-1 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-semibold flex items-center gap-1 cursor-pointer"
                     >
-                      <Save className="w-3.5 h-3.5" /> {savingNote ? "Saving..." : "Save Scratchpad"}
+                      <Save className="w-3.5 h-3.5" /> {savingNote ? "Saving..." : "Save & Sync to Notes"}
                     </button>
                   </div>
                   <textarea
