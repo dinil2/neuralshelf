@@ -95,8 +95,9 @@ code, pre, .font-mono {
 
 /* 3D Perspective Tilt Card (driven via rAF CSS vars, zero React re-renders) */
 .ns-tilt {
-  transform-style: preserve-3d;
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+}
+.ns-tilt:hover {
   will-change: transform;
 }
 
@@ -151,6 +152,36 @@ code, pre, .font-mono {
 }
 .ns-spark-3 {
   animation: nsSparkRise 2s ease-out 1s infinite;
+}
+
+/* Instant 60fps GPU-only Modal Entrance (zero backdrop-filter blur lag) */
+@keyframes nsOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nsModalPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ns-modal-overlay {
+  animation: nsOverlayFadeIn 120ms ease-out forwards;
+}
+
+.ns-modal-card {
+  animation: nsModalPopIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
 /* Custom calm scrollbar */

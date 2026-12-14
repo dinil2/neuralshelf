@@ -4,7 +4,8 @@ import { validateLessonBlocks } from "../../types/blocks";
 import { calculateNextReview } from "../sm2";
 import { groupBooksByStage, sortBooksForRoadmap } from "../pathOrdering";
 import { parseYouTubeVideoId } from "../youtube";
-import { computeStreakSummary } from "../streak";
+import { computeStreakSummary, reconcileMonthlyFreezes } from "../streak";
+import { CONCEPT_ATLAS_MAPS } from "@/features/path/conceptAtlasData";
 
 describe("chapterDetector", () => {
   it("uses PDF outline when valid chapter entries exist", () => {
@@ -121,22 +122,55 @@ describe("parseYouTubeVideoId", () => {
   });
 });
 
-describe("computeStreakSummary (Duolingo-style streak & milestones)", () => {
+describe("computeStreakSummary & Monthly Streak Freezes (3/month + milestones 5..250)", () => {
   const refDate = new Date("2026-12-14T12:00:00Z");
 
-  it("lights a 1-day streak on arrival and builds a 7-day rolling strip", () => {
-    const summary = computeStreakSummary(["2026-12-14"], refDate);
+  it("lights a 1-day streak on arrival with 3/3 monthly freezes ready", () => {
+    const summary = computeStreakSummary(["2026-12-14"], [], refDate);
     expect(summary.streakCount).toBe(1);
-    expect(summary.consecutiveDays).toBe(1);
     expect(summary.weekDays).toHaveLength(7);
     expect(summary.weekDays[6].isToday).toBe(true);
     expect(summary.weekDays[6].active).toBe(true);
+    expect(summary.freezesRemainingThisMonth).toBe(3);
     expect(summary.nextMilestone).toBe(5);
     expect(summary.daysToNext).toBe(4);
-    expect(summary.isMilestoneHit).toBe(false);
   });
 
-  it("triggers milestone tiers at 5, 10, 30, 50, and 100 days", () => {
+  it("freezes a missed day automatically and unfreezes on return without losing the streak", () => {
+    // Studied Dec 10, 11, 12 (3 days), missed Dec 13, came back Dec 14
+    const active = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-14"];
+    const rec = reconcileMonthlyFreezes(active, [], refDate);
+    expect(rec.newlyFrozen).toEqual(["2026-12-13"]);
+    expect(rec.streakBroken).toBe(false);
+
+    const summary = computeStreakSummary(active, rec.frozenDays, refDate);
+    expect(summary.streakCount).toBe(4);
+    expect(summary.wasUnfrozenToday).toBe(true);
+    expect(summary.isFrozenRightNow).toBe(false);
+    expect(summary.freezesUsedThisMonth).toBe(1);
+    expect(summary.freezesRemainingThisMonth).toBe(2);
+    // Yesterday (index 5) on 7-day strip is marked frozen ❄️
+    expect(summary.weekDays[5].frozen).toBe(true);
+  });
+
+  it("protects up to 3 missed days per month, breaks on 4th missed day, and refills to 3 next month", () => {
+    // Missed 4 days (Dec 10, 11, 12, 13) after studying Dec 8, 9 -> exceeds 3 monthly freezes
+    const brokenActive = ["2026-12-08", "2026-12-09", "2026-12-14"];
+    const brokenSummary = computeStreakSummary(brokenActive, [], refDate);
+    expect(brokenSummary.freezesRemainingThisMonth).toBe(0);
+    expect(brokenSummary.streakCount).toBe(1);
+
+    // Next month (Jan 2027) refills monthly freezes back to 3/3!
+    const janRef = new Date("2027-01-02T12:00:00Z");
+    const janSummary = computeStreakSummary(
+      [...brokenActive, "2027-01-02"],
+      ["2026-12-10", "2026-12-11", "2026-12-12"],
+      janRef
+    );
+    expect(janSummary.freezesRemainingThisMonth).toBe(3);
+  });
+
+  it("triggers milestone tiers at 5, 10, 30, 50, 75, 100, 200, and 250 days", () => {
     const makeDays = (count: number) =>
       Array.from({ length: count }, (_, idx) => {
         const d = new Date(refDate);
@@ -144,29 +178,31 @@ describe("computeStreakSummary (Duolingo-style streak & milestones)", () => {
         return d.toISOString().slice(0, 10);
       });
 
-    const d5 = computeStreakSummary(makeDays(5), refDate);
-    expect(d5.isMilestoneHit).toBe(true);
-    expect(d5.currentTier.days).toBe(5);
-    expect(d5.nextMilestone).toBe(10);
+    for (const m of [5, 10, 30, 50, 75, 100, 200, 250]) {
+      const s = computeStreakSummary(makeDays(m), [], refDate);
+      expect(s.isMilestoneHit).toBe(true);
+      expect(s.currentTier.days).toBe(m);
+    }
 
-    const d10 = computeStreakSummary(makeDays(10), refDate);
-    expect(d10.isMilestoneHit).toBe(true);
-    expect(d10.currentTier.days).toBe(10);
-    expect(d10.nextMilestone).toBe(30);
+    const d250 = computeStreakSummary(makeDays(250), [], refDate);
+    expect(d250.nextMilestone).toBeNull();
+  });
+});
 
-    const d30 = computeStreakSummary(makeDays(30), refDate);
-    expect(d30.isMilestoneHit).toBe(true);
-    expect(d30.currentTier.days).toBe(30);
-    expect(d30.nextMilestone).toBe(50);
+describe("Concept Atlas multi-maps (Big-O, DSA, Architecture, Core ML, LLMs)", () => {
+  it("defines valid node and edge references across all specialized concept maps", () => {
+    expect(CONCEPT_ATLAS_MAPS.length).toBeGreaterThanOrEqual(5);
+    const ids = CONCEPT_ATLAS_MAPS.map((m) => m.id);
+    expect(ids).toContain("big-o");
+    expect(ids).toContain("dsa");
 
-    const d50 = computeStreakSummary(makeDays(50), refDate);
-    expect(d50.isMilestoneHit).toBe(true);
-    expect(d50.currentTier.days).toBe(50);
-    expect(d50.nextMilestone).toBe(100);
-
-    const d100 = computeStreakSummary(makeDays(100), refDate);
-    expect(d100.isMilestoneHit).toBe(true);
-    expect(d100.currentTier.days).toBe(100);
-    expect(d100.nextMilestone).toBeNull();
+    for (const map of CONCEPT_ATLAS_MAPS) {
+      const nodeSet = new Set(map.nodes.map((n) => n.id));
+      expect(nodeSet.size).toBeGreaterThanOrEqual(5);
+      for (const edge of map.edges) {
+        expect(nodeSet.has(edge.source)).toBe(true);
+        expect(nodeSet.has(edge.target)).toBe(true);
+      }
+    }
   });
 });

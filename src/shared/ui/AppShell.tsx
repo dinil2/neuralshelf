@@ -102,8 +102,8 @@ export const AppShell: React.FC = () => {
   }, []);
 
   const streak = useMemo(
-    () => computeStreakSummary(prefs?.active_days ?? []),
-    [prefs?.active_days]
+    () => computeStreakSummary(prefs?.active_days ?? [], prefs?.frozen_days ?? []),
+    [prefs?.active_days, prefs?.frozen_days]
   );
 
   const userInitial = ((user?.email ?? "N")[0] ?? "N").toUpperCase();
@@ -114,19 +114,19 @@ export const AppShell: React.FC = () => {
 
   return (
     <div className="min-h-screen flex bg-[var(--bg)] ns-bg-grid text-[var(--text)] relative">
-      {/* Lightweight GPU-only Ambient Depth Planes (zero CPU cost) */}
+      {/* Lightweight GPU-only Ambient Depth Planes (zero filter:blur shader cost) */}
       <div
-        className="pointer-events-none fixed -top-36 -left-24 w-[420px] h-[420px] rounded-full opacity-35 blur-3xl z-0"
+        className="pointer-events-none fixed -top-40 -left-32 w-[540px] h-[540px] rounded-full opacity-35 z-0"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%)",
+            "radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 68%)",
         }}
       />
       <div
-        className="pointer-events-none fixed bottom-0 right-0 w-[380px] h-[380px] rounded-full opacity-25 blur-3xl z-0"
+        className="pointer-events-none fixed -bottom-24 -right-24 w-[480px] h-[480px] rounded-full opacity-25 z-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%)",
+            "radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 68%)",
         }}
       />
 
@@ -392,11 +392,14 @@ export const AppShell: React.FC = () => {
         open={profileOpen}
         onClose={() => setProfileOpen(false)}
         onOpenStreak={() => setStreakOpen(true)}
+        user={user}
+        prefs={prefs}
       />
       <StreakCelebrationModal
         open={streakOpen}
         onClose={() => setStreakOpen(false)}
         activeDays={prefs?.active_days ?? []}
+        frozenDays={prefs?.frozen_days ?? []}
       />
     </div>
   );

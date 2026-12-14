@@ -65,8 +65,8 @@ export const HomePage: React.FC = () => {
   });
 
   const streak = useMemo(
-    () => computeStreakSummary(prefs?.active_days ?? []),
-    [prefs?.active_days]
+    () => computeStreakSummary(prefs?.active_days ?? [], prefs?.frozen_days ?? []),
+    [prefs?.active_days, prefs?.frozen_days]
   );
 
   const activeVideos = [...ytVideos]
@@ -149,21 +149,29 @@ export const HomePage: React.FC = () => {
             <Flame className="w-6 h-6 text-[var(--flame)] fill-[var(--flame)] ns-flame-anim" />
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <span className="text-base font-display font-bold text-[var(--text)] group-hover:text-[var(--flame)] transition-colors">
                 {streak.streakCount} {streak.streakCount === 1 ? "Day" : "Days"} Streak
               </span>
+              <span
+                title={`${streak.freezesRemainingThisMonth} of 3 Monthly Streak Freezes left`}
+                className="px-1.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-400"
+              >
+                ❄️ {streak.freezesRemainingThisMonth}/3
+              </span>
             </div>
-            {/* Mini 7-day flame dots */}
+            {/* Mini 7-day flame / freeze dots */}
             <div className="flex items-center gap-1 mt-1">
               {streak.weekDays.map((d) => (
                 <span
                   key={d.date}
-                  title={d.date}
+                  title={d.frozen ? `${d.date} (Frozen ❄️)` : d.date}
                   className={`w-2 h-2 rounded-full ${
                     d.active
                       ? "bg-[var(--flame)] shadow-[0_0_6px_rgba(255,122,26,0.8)]"
-                      : "bg-[var(--border)]"
+                      : d.frozen
+                        ? "bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]"
+                        : "bg-[var(--border)]"
                   }`}
                 />
               ))}

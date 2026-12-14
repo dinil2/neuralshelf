@@ -18,6 +18,7 @@ import type {
   YouTubeLesson,
 } from "@/shared/types/database";
 import { calculateNextReview, type ReviewRating } from "@/shared/lib/sm2";
+import { reconcileMonthlyFreezes } from "@/shared/lib/streak";
 
 export async function getCurrentUser() {
   const { data, error } = await supabase.auth.getUser();
@@ -171,10 +172,14 @@ export async function fetchUserPreferences(): Promise<UserPreferences | null> {
 export async function recordStudyActivity(xpGain: number): Promise<void> {
   const user = await getCurrentUser();
   if (!user) return;
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
   const existing = await fetchUserPreferences();
 
   const prevDays = existing?.active_days ?? [];
+  const prevFrozen = existing?.frozen_days ?? [];
+  const reconciled = reconcileMonthlyFreezes(prevDays, prevFrozen, now);
+
   const nextDays = prevDays.includes(today) ? prevDays : [...prevDays, today];
   const nextXp = (existing?.xp_total ?? 0) + xpGain;
   const nextLevel = Math.floor(nextXp / 250) + 1;
@@ -184,29 +189,44 @@ export async function recordStudyActivity(xpGain: number): Promise<void> {
     xp_total: nextXp,
     level: nextLevel,
     active_days: nextDays,
+    frozen_days: reconciled.frozenDays,
     last_study_date: today,
-    updated_at: new Date().toISOString(),
+    updated_at: now.toISOString(),
   });
 }
 
 /**
- * Ensures visiting the app today lights up today's Duolingo-style streak flame
- * and grants a +10 XP daily check-in bonus once per day.
+ * Ensures visiting the app today:
+ * 1) Automatically applies any monthly Duolingo-style Streak Freezes (3/month) to missed days,
+ * 2) Unfreezes the streak and lights today's flame when you arrive,
+ * 3) Grants a +10 XP daily check-in bonus once per day.
  */
 export async function recordDailyVisit(): Promise<{
   isFirstVisitToday: boolean;
   activeDays: string[];
+  frozenDays: string[];
+  unfrozenToday: boolean;
 }> {
   const user = await getCurrentUser();
-  if (!user) return { isFirstVisitToday: false, activeDays: [] };
-  const today = new Date().toISOString().slice(0, 10);
+  if (!user) {
+    return { isFirstVisitToday: false, activeDays: [], frozenDays: [], unfrozenToday: false };
+  }
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
   const existing = await fetchUserPreferences();
   const prevDays = existing?.active_days ?? [];
+  const prevFrozen = existing?.frozen_days ?? [];
 
   if (prevDays.includes(today)) {
-    return { isFirstVisitToday: false, activeDays: prevDays };
+    return {
+      isFirstVisitToday: false,
+      activeDays: prevDays,
+      frozenDays: prevFrozen,
+      unfrozenToday: false,
+    };
   }
 
+  const reconciled = reconcileMonthlyFreezes(prevDays, prevFrozen, now);
   const nextDays = [...prevDays, today];
   const nextXp = (existing?.xp_total ?? 0) + 10;
   const nextLevel = Math.floor(nextXp / 250) + 1;
@@ -216,11 +236,17 @@ export async function recordDailyVisit(): Promise<{
     xp_total: nextXp,
     level: nextLevel,
     active_days: nextDays,
+    frozen_days: reconciled.frozenDays,
     last_study_date: today,
-    updated_at: new Date().toISOString(),
+    updated_at: now.toISOString(),
   });
 
-  return { isFirstVisitToday: true, activeDays: nextDays };
+  return {
+    isFirstVisitToday: true,
+    activeDays: nextDays,
+    frozenDays: reconciled.frozenDays,
+    unfrozenToday: reconciled.newlyFrozen.length > 0 && !reconciled.streakBroken,
+  };
 }
 
 export async function fetchConcepts(): Promise<Concept[]> {

@@ -193,6 +193,7 @@ export interface UserPreferences {
   xp_total: number;
   level: number;
   active_days: string[];
+  frozen_days?: string[];
   last_study_date: string | null;
 }
 
