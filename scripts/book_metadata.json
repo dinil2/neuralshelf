@@ -1,0 +1,4153 @@
+[
+  {
+    "filename": "[O'Reilly] Al and Machine Learning for Coders.pdf",
+    "path": "d:\\uni\\other\\[O'Reilly] Al and Machine Learning for Coders.pdf",
+    "size_mb": 34.55,
+    "page_count": 390,
+    "metadata": {
+      "title": "",
+      "author": ""
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 232,
+    "chapter_count": 20,
+    "chapters": [
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 1. Introduction to TensorFlow",
+        "start_page": 25,
+        "end_page": 44,
+        "subheadings": [
+          {
+            "title": "What Is Machine Learning?",
+            "page": 1
+          },
+          {
+            "title": "Limitations of Traditional Programming",
+            "page": 1
+          },
+          {
+            "title": "From Programming to Learning",
+            "page": 1
+          },
+          {
+            "title": "What Is TensorFlow?",
+            "page": 1
+          },
+          {
+            "title": "Using TensorFlow",
+            "page": 1
+          },
+          {
+            "title": "Getting Started with Machine Learning",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 20
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 2. Introduction to Computer Vision",
+        "start_page": 45,
+        "end_page": 56,
+        "subheadings": [
+          {
+            "title": "Recognizing Clothing Items",
+            "page": 1
+          },
+          {
+            "title": "Neurons for Vision",
+            "page": 1
+          },
+          {
+            "title": "Designing the Neural Network",
+            "page": 1
+          },
+          {
+            "title": "Training the Neural Network",
+            "page": 1
+          },
+          {
+            "title": "Exploring the Model Output",
+            "page": 1
+          },
+          {
+            "title": "Training for Longer—Discovering Overfitting",
+            "page": 1
+          },
+          {
+            "title": "Stopping Training",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 3. Going Beyond the Basics: Detecting Features in Images",
+        "start_page": 57,
+        "end_page": 90,
+        "subheadings": [
+          {
+            "title": "Convolutions",
+            "page": 1
+          },
+          {
+            "title": "Pooling",
+            "page": 1
+          },
+          {
+            "title": "Implementing Convolutional Neural Networks",
+            "page": 1
+          },
+          {
+            "title": "Exploring the Convolutional Network",
+            "page": 1
+          },
+          {
+            "title": "Building a CNN to Distinguish Between Horses and Humans",
+            "page": 1
+          },
+          {
+            "title": "Image Augmentation",
+            "page": 1
+          },
+          {
+            "title": "Transfer Learning",
+            "page": 1
+          },
+          {
+            "title": "Multiclass Classification",
+            "page": 1
+          },
+          {
+            "title": "Dropout Regularization",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 34
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 4. Using Public Datasets with TensorFlow Datasets",
+        "start_page": 91,
+        "end_page": 108,
+        "subheadings": [
+          {
+            "title": "Getting Started with TFDS",
+            "page": 1
+          },
+          {
+            "title": "Using TFDS with Keras Models",
+            "page": 1
+          },
+          {
+            "title": "Using Mapping Functions for Augmentation",
+            "page": 1
+          },
+          {
+            "title": "Using Custom Splits",
+            "page": 1
+          },
+          {
+            "title": "Understanding TFRecord",
+            "page": 1
+          },
+          {
+            "title": "The ETL Process for Managing Data in TensorFlow",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 5. Introduction to Natural Language Processing",
+        "start_page": 109,
+        "end_page": 126,
+        "subheadings": [
+          {
+            "title": "Encoding Language into Numbers",
+            "page": 1
+          },
+          {
+            "title": "Removing Stopwords and Cleaning Text",
+            "page": 1
+          },
+          {
+            "title": "Working with Real Data Sources",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 6. Making Sentiment Programmable Using Embeddings",
+        "start_page": 127,
+        "end_page": 150,
+        "subheadings": [
+          {
+            "title": "Establishing Meaning from Words",
+            "page": 1
+          },
+          {
+            "title": "Embeddings in TensorFlow",
+            "page": 1
+          },
+          {
+            "title": "Visualizing the Embeddings",
+            "page": 1
+          },
+          {
+            "title": "Using Pretrained Embeddings from TensorFlow Hub",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 24
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 7. Recurrent Neural Networks for Natural Language Processing",
+        "start_page": 151,
+        "end_page": 170,
+        "subheadings": [
+          {
+            "title": "The Basis of Recurrence",
+            "page": 1
+          },
+          {
+            "title": "Extending Recurrence for Language",
+            "page": 1
+          },
+          {
+            "title": "Creating a Text Classifier with RNNs",
+            "page": 1
+          },
+          {
+            "title": "Using Pretrained Embeddings with RNNs",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 20
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 8. Using TensorFlow to Create Text",
+        "start_page": 171,
+        "end_page": 186,
+        "subheadings": [
+          {
+            "title": "Turning Sequences into Input Sequences",
+            "page": 1
+          },
+          {
+            "title": "Creating the Model",
+            "page": 1
+          },
+          {
+            "title": "Generating Text",
+            "page": 1
+          },
+          {
+            "title": "Extending the Dataset",
+            "page": 1
+          },
+          {
+            "title": "Changing the Model Architecture",
+            "page": 1
+          },
+          {
+            "title": "Improving the Data",
+            "page": 1
+          },
+          {
+            "title": "Character-Based Encoding",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 9. Understanding Sequence and Time Series Data",
+        "start_page": 187,
+        "end_page": 196,
+        "subheadings": [
+          {
+            "title": "Common Attributes of Time Series",
+            "page": 1
+          },
+          {
+            "title": "Techniques for Predicting Time Series",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 10
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 10. Creating ML Models to Predict Sequences",
+        "start_page": 197,
+        "end_page": 214,
+        "subheadings": [
+          {
+            "title": "Creating a Windowed Dataset",
+            "page": 1
+          },
+          {
+            "title": "Creating and Training a DNN to Fit the Sequence Data",
+            "page": 1
+          },
+          {
+            "title": "Evaluating the Results of the DNN",
+            "page": 1
+          },
+          {
+            "title": "Exploring the Overall Prediction",
+            "page": 1
+          },
+          {
+            "title": "Tuning the Learning Rate",
+            "page": 1
+          },
+          {
+            "title": "Exploring Hyperparameter Tuning with Keras Tuner",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part I. Building Models",
+        "title": "Chapter 11. Using Convolutional and Recurrent Methods for Sequence Models",
+        "start_page": 215,
+        "end_page": 238,
+        "subheadings": [
+          {
+            "title": "Convolutions for Sequence Data",
+            "page": 1
+          },
+          {
+            "title": "Using NASA Weather Data",
+            "page": 1
+          },
+          {
+            "title": "Using RNNs for Sequence Modeling",
+            "page": 1
+          },
+          {
+            "title": "Using Other Recurrent Methods",
+            "page": 1
+          },
+          {
+            "title": "Using Dropout",
+            "page": 1
+          },
+          {
+            "title": "Using Bidirectional RNNs",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 24
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 12. An Introduction to TensorFlow Lite",
+        "start_page": 239,
+        "end_page": 252,
+        "subheadings": [
+          {
+            "title": "What Is TensorFlow Lite?",
+            "page": 1
+          },
+          {
+            "title": "Walkthrough: Creating and Converting a Model to TensorFlow Lite",
+            "page": 1
+          },
+          {
+            "title": "Walkthrough: Transfer Learning an Image Classifier and Converting to TensorFlow Lite",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 13. Using TensorFlow Lite in Android Apps",
+        "start_page": 253,
+        "end_page": 268,
+        "subheadings": [
+          {
+            "title": "What Is Android Studio?",
+            "page": 1
+          },
+          {
+            "title": "Creating Your First TensorFlow Lite Android App",
+            "page": 1
+          },
+          {
+            "title": "Moving Beyond “Hello World”—Processing Images",
+            "page": 1
+          },
+          {
+            "title": "TensorFlow Lite Sample Apps",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 14. Using TensorFlow Lite in iOS Apps",
+        "start_page": 269,
+        "end_page": 286,
+        "subheadings": [
+          {
+            "title": "Creating Your First TensorFlow Lite App with Xcode",
+            "page": 1
+          },
+          {
+            "title": "Moving Beyond “Hello World”—Processing Images",
+            "page": 1
+          },
+          {
+            "title": "TensorFlow Lite Sample Apps",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 15. An Introduction to TensorFlow.js",
+        "start_page": 287,
+        "end_page": 298,
+        "subheadings": [
+          {
+            "title": "What Is TensorFlow.js?",
+            "page": 1
+          },
+          {
+            "title": "Installing and Using the Brackets IDE",
+            "page": 1
+          },
+          {
+            "title": "Building Your First TensorFlow.js Model",
+            "page": 1
+          },
+          {
+            "title": "Creating an Iris Classifier",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 16. Coding Techniques for Computer Vision in TensorFlow.js",
+        "start_page": 299,
+        "end_page": 314,
+        "subheadings": [
+          {
+            "title": "JavaScript Considerations for TensorFlow Developers",
+            "page": 1
+          },
+          {
+            "title": "Building a CNN in JavaScript",
+            "page": 1
+          },
+          {
+            "title": "Using Callbacks for Visualization",
+            "page": 1
+          },
+          {
+            "title": "Training with the MNIST Dataset",
+            "page": 1
+          },
+          {
+            "title": "Running Inference on Images in TensorFlow.js",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 17. Reusing and Converting Python Models to JavaScript",
+        "start_page": 315,
+        "end_page": 328,
+        "subheadings": [
+          {
+            "title": "Converting Python-Based Models to JavaScript",
+            "page": 1
+          },
+          {
+            "title": "Using Preconverted JavaScript Models",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 18. Transfer Learning in JavaScript",
+        "start_page": 329,
+        "end_page": 350,
+        "subheadings": [
+          {
+            "title": "Transfer Learning from MobileNet",
+            "page": 1
+          },
+          {
+            "title": "Transfer Learning from TensorFlow Hub",
+            "page": 1
+          },
+          {
+            "title": "Using Models from TensorFlow.org",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 22
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 19. Deployment with TensorFlow Serving",
+        "start_page": 351,
+        "end_page": 362,
+        "subheadings": [
+          {
+            "title": "What Is TensorFlow Serving?",
+            "page": 1
+          },
+          {
+            "title": "Installing TensorFlow Serving",
+            "page": 1
+          },
+          {
+            "title": "Building and Serving a Model",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part II. Using Models",
+        "title": "Chapter 20. AI Ethics, Fairness, and Privacy",
+        "start_page": 363,
+        "end_page": 390,
+        "subheadings": [
+          {
+            "title": "Fairness in Programming",
+            "page": 1
+          },
+          {
+            "title": "Fairness in Machine Learning",
+            "page": 1
+          },
+          {
+            "title": "Tools for Fairness",
+            "page": 1
+          },
+          {
+            "title": "Federated Learning",
+            "page": 1
+          },
+          {
+            "title": "Google’s AI Principles",
+            "page": 1
+          },
+          {
+            "title": "Summary",
+            "page": 1
+          }
+        ],
+        "page_span": 28
+      }
+    ]
+  },
+  {
+    "filename": "[O'Reilly] Beyond Vibe Coding From Coder to AI-Era Developer.pdf",
+    "path": "d:\\uni\\other\\[O'Reilly] Beyond Vibe Coding From Coder to AI-Era Developer.pdf",
+    "size_mb": 4.88,
+    "page_count": 255,
+    "metadata": {
+      "title": "Beyond Vibe Coding",
+      "author": "Addy Osmani;"
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 195,
+    "chapter_count": 11,
+    "chapters": [
+      {
+        "part": "Part I. Foundations",
+        "title": "Chapter 1. Introduction: What Is Vibe Coding?",
+        "start_page": 17,
+        "end_page": 52,
+        "subheadings": [
+          {
+            "title": "The AI Coding Spectrum: From Vibe Coding to AI-Assisted Engineering",
+            "page": 18
+          },
+          {
+            "title": "Beyond Lines of Code: Programming with Intent",
+            "page": 27
+          },
+          {
+            "title": "Productivity, Accessibility, and the Changing Nature of Programming",
+            "page": 30
+          },
+          {
+            "title": "A Glimpse of the Tools: The Emerging Ecosystem",
+            "page": 32
+          },
+          {
+            "title": "AI Models: The Landscape for Code Generation",
+            "page": 39
+          },
+          {
+            "title": "Major Models",
+            "page": 40
+          },
+          {
+            "title": "Choosing the Right Model for Your Needs",
+            "page": 43
+          },
+          {
+            "title": "The Benefits and Limitations of Vibe Coding: A Nuanced View",
+            "page": 44
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 52
+          }
+        ],
+        "page_span": 36
+      },
+      {
+        "part": "Part I. Foundations",
+        "title": "Chapter 2. The Art of the Prompt: Communicating Effectively with AI",
+        "start_page": 53,
+        "end_page": 80,
+        "subheadings": [
+          {
+            "title": "Prompt Engineering Fundamentals",
+            "page": 54
+          },
+          {
+            "title": "Specificity and Clarity: Writing Prompts That Deliver",
+            "page": 55
+          },
+          {
+            "title": "Iterative Refinement: The Feedback Loop with the AI",
+            "page": 57
+          },
+          {
+            "title": "Comparing Two Prompts",
+            "page": 60
+          },
+          {
+            "title": "Prompting Techniques: A Toolbox for Effective Communication",
+            "page": 63
+          },
+          {
+            "title": "Advanced Prompting: Combining Techniques and Handling Complexity",
+            "page": 72
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 77
+          }
+        ],
+        "page_span": 28
+      },
+      {
+        "part": "Part II. AI Coding in Practice",
+        "title": "Chapter 3. The 70% Problem: AI-Assisted Workflows That Actually Work",
+        "start_page": 81,
+        "end_page": 94,
+        "subheadings": [
+          {
+            "title": "How Developers Are Actually Using AI",
+            "page": 83
+          },
+          {
+            "title": "The Golden Rules of Vibe Coding",
+            "page": 90
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part II. AI Coding in Practice",
+        "title": "Chapter 4. Beyond the 70%: Maximizing Human Contribution",
+        "start_page": 95,
+        "end_page": 110,
+        "subheadings": [
+          {
+            "title": "Senior Engineers and Developers: Leverage Your Experience with AI",
+            "page": 96
+          },
+          {
+            "title": "Midlevel Engineers: Adapt and Specialize",
+            "page": 98
+          },
+          {
+            "title": "Junior Developers: Thrive Alongside AI",
+            "page": 104
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 109
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part II. AI Coding in Practice",
+        "title": "Chapter 5. Understanding Generated Code: Review, Refine, Own",
+        "start_page": 111,
+        "end_page": 122,
+        "subheadings": [
+          {
+            "title": "From Intent to Implementation: Understanding the AI’s Interpretation",
+            "page": 112
+          },
+          {
+            "title": "The “Majority” Problem: Most Common Doesn’t Mean Most Appropriate",
+            "page": 113
+          },
+          {
+            "title": "Code Readability and Structure: Patterns and Potential Issues",
+            "page": 114
+          },
+          {
+            "title": "Debugging Strategies: Finding and Fixing Errors",
+            "page": 115
+          },
+          {
+            "title": "Refactoring for Maintainability: Making AI Code Your Code",
+            "page": 117
+          },
+          {
+            "title": "The Importance of Testing: Unit, Integration, and End to End",
+            "page": 118
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 120
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part II. AI Coding in Practice",
+        "title": "Chapter 6. AI-Driven Prototyping: Tools and Techniques",
+        "start_page": 123,
+        "end_page": 134,
+        "subheadings": [
+          {
+            "title": "Rapid Prototyping with AI Assistants",
+            "page": 123
+          },
+          {
+            "title": "AI Prototyping Tools",
+            "page": 125
+          },
+          {
+            "title": "From Concept to Prototype: Iterative Refinement",
+            "page": 126
+          },
+          {
+            "title": "Evolving a Prototype Toward Production",
+            "page": 129
+          },
+          {
+            "title": "Addressing Challenges in AI Prototyping",
+            "page": 133
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 134
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part II. AI Coding in Practice",
+        "title": "Chapter 7. Building Web Applications with AI",
+        "start_page": 135,
+        "end_page": 156,
+        "subheadings": [
+          {
+            "title": "Setting Up the Project: Scaffolding with AI",
+            "page": 135
+          },
+          {
+            "title": "Database Design and Integration",
+            "page": 144
+          },
+          {
+            "title": "Full Stack Integration: Marrying Frontend and Backend",
+            "page": 146
+          },
+          {
+            "title": "Testing and Validation for AI-Generated Web Applications",
+            "page": 150
+          },
+          {
+            "title": "Examples of Successful AI-Built Web Projects",
+            "page": 152
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 154
+          }
+        ],
+        "page_span": 22
+      },
+      {
+        "part": "Part III. Trust and Autonomy",
+        "title": "Chapter 8. Security, Maintainability, and Reliability",
+        "start_page": 157,
+        "end_page": 184,
+        "subheadings": [
+          {
+            "title": "Common Security Vulnerabilities in AI-Generated Code",
+            "page": 157
+          },
+          {
+            "title": "Security Audits",
+            "page": 163
+          },
+          {
+            "title": "Building Effective Testing Frameworks for AI-Generated Systems",
+            "page": 167
+          },
+          {
+            "title": "Performance Optimization",
+            "page": 171
+          },
+          {
+            "title": "Ensuring Maintainability in AI-Accelerated Codebases",
+            "page": 174
+          },
+          {
+            "title": "Code Review Strategies",
+            "page": 179
+          },
+          {
+            "title": "Best Practices for Reliable Deployment",
+            "page": 181
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 184
+          }
+        ],
+        "page_span": 28
+      },
+      {
+        "part": "Part III. Trust and Autonomy",
+        "title": "Chapter 9. The Ethical Implications of Vibe Coding",
+        "start_page": 185,
+        "end_page": 200,
+        "subheadings": [
+          {
+            "title": "Intellectual Property Considerations",
+            "page": 186
+          },
+          {
+            "title": "Transparency and Attribution",
+            "page": 191
+          },
+          {
+            "title": "Bias and Fairness",
+            "page": 192
+          },
+          {
+            "title": "Golden Rules for Responsible AI Use",
+            "page": 195
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 200
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part III. Trust and Autonomy",
+        "title": "Chapter 10. Autonomous Background Coding Agents",
+        "start_page": 201,
+        "end_page": 218,
+        "subheadings": [
+          {
+            "title": "From Copilots to Autonomous Agents: What Are Background Coding Agents?",
+            "page": 201
+          },
+          {
+            "title": "How Do Autonomous Coding Agents Work?",
+            "page": 202
+          },
+          {
+            "title": "How Do Background Agents Compare to In-IDE AI Assistants?",
+            "page": 206
+          },
+          {
+            "title": "Combining Multiple AI Models to Maximize Strengths",
+            "page": 209
+          },
+          {
+            "title": "Major Players in Autonomous Coding Agents",
+            "page": 212
+          },
+          {
+            "title": "Challenges and Limitations",
+            "page": 213
+          },
+          {
+            "title": "Best Practices for Using AI Coding Agents Effectively",
+            "page": 216
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 218
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part III. Trust and Autonomy",
+        "title": "Chapter 11. Beyond Code Generation: The Future of AI-Augmented Development",
+        "start_page": 219,
+        "end_page": 255,
+        "subheadings": [
+          {
+            "title": "AI in Testing, Debugging, and Maintenance",
+            "page": 219
+          },
+          {
+            "title": "AI-Driven Design and User Experience Personalization",
+            "page": 221
+          },
+          {
+            "title": "The Evolution of Project Management with AI",
+            "page": 224
+          },
+          {
+            "title": "How Autonomous Agents Could Change Software Engineering",
+            "page": 226
+          },
+          {
+            "title": "The Future of Programming Languages: Natural-Language-Driven Development?",
+            "page": 231
+          },
+          {
+            "title": "How Vibe Coding Is Reshaping the Industry",
+            "page": 234
+          },
+          {
+            "title": "Summary and Next Steps",
+            "page": 236
+          }
+        ],
+        "page_span": 37
+      }
+    ]
+  },
+  {
+    "filename": "[O'Reilly] Introduction to Machine Learning with Python.pdf",
+    "path": "d:\\uni\\other\\[O'Reilly] Introduction to Machine Learning with Python.pdf",
+    "size_mb": 6.73,
+    "page_count": 392,
+    "metadata": {
+      "title": "Introduction to Machine Learning with Python",
+      "author": "Andreas C. Müller and Sarah Guido"
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 147,
+    "chapter_count": 8,
+    "chapters": [
+      {
+        "part": null,
+        "title": "Chapter 1. Introduction",
+        "start_page": 15,
+        "end_page": 38,
+        "subheadings": [
+          {
+            "title": "Why Machine Learning?",
+            "page": 15
+          },
+          {
+            "title": "Why Python?",
+            "page": 19
+          },
+          {
+            "title": "scikit-learn",
+            "page": 19
+          },
+          {
+            "title": "Essential Libraries and Tools",
+            "page": 21
+          },
+          {
+            "title": "Python 2 Versus Python 3",
+            "page": 26
+          },
+          {
+            "title": "Versions Used in this Book",
+            "page": 26
+          },
+          {
+            "title": "A First Application: Classifying Iris Species",
+            "page": 27
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 37
+          }
+        ],
+        "page_span": 24
+      },
+      {
+        "part": null,
+        "title": "Chapter 2. Supervised Learning",
+        "start_page": 39,
+        "end_page": 144,
+        "subheadings": [
+          {
+            "title": "Classification and Regression",
+            "page": 39
+          },
+          {
+            "title": "Generalization, Overfitting, and Underfitting",
+            "page": 40
+          },
+          {
+            "title": "Supervised Machine Learning Algorithms",
+            "page": 43
+          },
+          {
+            "title": "Uncertainty Estimates from Classifiers",
+            "page": 133
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 141
+          }
+        ],
+        "page_span": 106
+      },
+      {
+        "part": null,
+        "title": "Chapter 3. Unsupervised Learning and Preprocessing",
+        "start_page": 145,
+        "end_page": 224,
+        "subheadings": [
+          {
+            "title": "Types of Unsupervised Learning",
+            "page": 145
+          },
+          {
+            "title": "Challenges in Unsupervised Learning",
+            "page": 146
+          },
+          {
+            "title": "Preprocessing and Scaling",
+            "page": 146
+          },
+          {
+            "title": "Dimensionality Reduction, Feature Extraction, and Manifold Learning",
+            "page": 154
+          },
+          {
+            "title": "Clustering",
+            "page": 182
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 222
+          }
+        ],
+        "page_span": 80
+      },
+      {
+        "part": null,
+        "title": "Chapter 4. Representing Data and Engineering Features",
+        "start_page": 225,
+        "end_page": 264,
+        "subheadings": [
+          {
+            "title": "Categorical Variables",
+            "page": 226
+          },
+          {
+            "title": "Binning, Discretization, Linear Models, and Trees",
+            "page": 234
+          },
+          {
+            "title": "Interactions and Polynomials",
+            "page": 238
+          },
+          {
+            "title": "Univariate Nonlinear Transformations",
+            "page": 246
+          },
+          {
+            "title": "Automatic Feature Selection",
+            "page": 250
+          },
+          {
+            "title": "Utilizing Expert Knowledge",
+            "page": 256
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 264
+          }
+        ],
+        "page_span": 40
+      },
+      {
+        "part": null,
+        "title": "Chapter 5. Model Evaluation and Improvement",
+        "start_page": 265,
+        "end_page": 318,
+        "subheadings": [
+          {
+            "title": "Cross-Validation",
+            "page": 266
+          },
+          {
+            "title": "Grid Search",
+            "page": 274
+          },
+          {
+            "title": "Evaluation Metrics and Scoring",
+            "page": 289
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 316
+          }
+        ],
+        "page_span": 54
+      },
+      {
+        "part": null,
+        "title": "Chapter 6. Algorithm Chains and Pipelines",
+        "start_page": 319,
+        "end_page": 336,
+        "subheadings": [
+          {
+            "title": "Parameter Selection with Preprocessing",
+            "page": 320
+          },
+          {
+            "title": "Building Pipelines",
+            "page": 322
+          },
+          {
+            "title": "Using Pipelines in Grid Searches",
+            "page": 323
+          },
+          {
+            "title": "The General Pipeline Interface",
+            "page": 326
+          },
+          {
+            "title": "Grid-Searching Preprocessing Steps and Model Parameters",
+            "page": 331
+          },
+          {
+            "title": "Grid-Searching Which Model To Use",
+            "page": 333
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 334
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": null,
+        "title": "Chapter 7. Working with Text Data",
+        "start_page": 337,
+        "end_page": 370,
+        "subheadings": [
+          {
+            "title": "Types of Data Represented as Strings",
+            "page": 337
+          },
+          {
+            "title": "Example Application: Sentiment Analysis of Movie Reviews",
+            "page": 339
+          },
+          {
+            "title": "Representing Text Data as a Bag of Words",
+            "page": 341
+          },
+          {
+            "title": "Stopwords",
+            "page": 348
+          },
+          {
+            "title": "Rescaling the Data with tf–idf",
+            "page": 350
+          },
+          {
+            "title": "Investigating Model Coefficients",
+            "page": 352
+          },
+          {
+            "title": "Bag-of-Words with More Than One Word (n-Grams)",
+            "page": 353
+          },
+          {
+            "title": "Advanced Tokenization, Stemming, and Lemmatization",
+            "page": 358
+          },
+          {
+            "title": "Topic Modeling and Document Clustering",
+            "page": 361
+          },
+          {
+            "title": "Summary and Outlook",
+            "page": 369
+          }
+        ],
+        "page_span": 34
+      },
+      {
+        "part": null,
+        "title": "Chapter 8. Wrapping Up",
+        "start_page": 371,
+        "end_page": 392,
+        "subheadings": [
+          {
+            "title": "Approaching a Machine Learning Problem",
+            "page": 371
+          },
+          {
+            "title": "From Prototype to Production",
+            "page": 373
+          },
+          {
+            "title": "Testing Production Systems",
+            "page": 373
+          },
+          {
+            "title": "Building Your Own Estimator",
+            "page": 374
+          },
+          {
+            "title": "Where to Go from Here",
+            "page": 375
+          },
+          {
+            "title": "Conclusion",
+            "page": 380
+          }
+        ],
+        "page_span": 22
+      }
+    ]
+  },
+  {
+    "filename": "AI Engineering by Chip Huyen.pdf",
+    "path": "d:\\uni\\other\\AI Engineering by Chip Huyen.pdf",
+    "size_mb": 29.84,
+    "page_count": 991,
+    "metadata": {
+      "title": "AI Engineering (for True Epub)",
+      "author": "Chip Huyen"
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 178,
+    "chapter_count": 10,
+    "chapters": [
+      {
+        "part": null,
+        "title": "1. Introduction to Building AI Applications with Foundation Models",
+        "start_page": 32,
+        "end_page": 118,
+        "subheadings": [
+          {
+            "title": "The Rise of AI Engineering",
+            "page": 34
+          },
+          {
+            "title": "Foundation Model Use Cases",
+            "page": 57
+          },
+          {
+            "title": "Planning AI Applications",
+            "page": 78
+          },
+          {
+            "title": "The AI Engineering Stack",
+            "page": 91
+          },
+          {
+            "title": "Summary",
+            "page": 113
+          }
+        ],
+        "page_span": 87
+      },
+      {
+        "part": null,
+        "title": "2. Understanding Foundation Models",
+        "start_page": 119,
+        "end_page": 231,
+        "subheadings": [
+          {
+            "title": "Training Data",
+            "page": 121
+          },
+          {
+            "title": "Modeling",
+            "page": 135
+          },
+          {
+            "title": "Post-Training",
+            "page": 169
+          },
+          {
+            "title": "Sampling",
+            "page": 187
+          },
+          {
+            "title": "Summary",
+            "page": 225
+          }
+        ],
+        "page_span": 113
+      },
+      {
+        "part": null,
+        "title": "3. Evaluation Methodology",
+        "start_page": 232,
+        "end_page": 314,
+        "subheadings": [
+          {
+            "title": "Challenges of Evaluating Foundation Models",
+            "page": 234
+          },
+          {
+            "title": "Understanding Language Modeling Metrics",
+            "page": 240
+          },
+          {
+            "title": "Exact Evaluation",
+            "page": 252
+          },
+          {
+            "title": "AI as a Judge",
+            "page": 271
+          },
+          {
+            "title": "Ranking Models with Comparative Evaluation",
+            "page": 295
+          },
+          {
+            "title": "Summary",
+            "page": 309
+          }
+        ],
+        "page_span": 83
+      },
+      {
+        "part": null,
+        "title": "4. Evaluate AI Systems",
+        "start_page": 315,
+        "end_page": 415,
+        "subheadings": [
+          {
+            "title": "Evaluation Criteria",
+            "page": 316
+          },
+          {
+            "title": "Model Selection",
+            "page": 355
+          },
+          {
+            "title": "Design Your Evaluation Pipeline",
+            "page": 393
+          },
+          {
+            "title": "Summary",
+            "page": 409
+          }
+        ],
+        "page_span": 101
+      },
+      {
+        "part": null,
+        "title": "5. Prompt Engineering",
+        "start_page": 416,
+        "end_page": 493,
+        "subheadings": [
+          {
+            "title": "Introduction to Prompting",
+            "page": 417
+          },
+          {
+            "title": "Prompt Engineering Best Practices",
+            "page": 431
+          },
+          {
+            "title": "Defensive Prompt Engineering",
+            "page": 462
+          },
+          {
+            "title": "Summary",
+            "page": 490
+          }
+        ],
+        "page_span": 78
+      },
+      {
+        "part": null,
+        "title": "6. RAG and Agents",
+        "start_page": 494,
+        "end_page": 593,
+        "subheadings": [
+          {
+            "title": "RAG",
+            "page": 495
+          },
+          {
+            "title": "Agents",
+            "page": 535
+          },
+          {
+            "title": "Memory",
+            "page": 581
+          },
+          {
+            "title": "Summary",
+            "page": 589
+          }
+        ],
+        "page_span": 100
+      },
+      {
+        "part": null,
+        "title": "7. Finetuning",
+        "start_page": 594,
+        "end_page": 693,
+        "subheadings": [
+          {
+            "title": "Finetuning Overview",
+            "page": 596
+          },
+          {
+            "title": "When to Finetune",
+            "page": 601
+          },
+          {
+            "title": "Memory Bottlenecks",
+            "page": 618
+          },
+          {
+            "title": "Finetuning Techniques",
+            "page": 638
+          },
+          {
+            "title": "Summary",
+            "page": 687
+          }
+        ],
+        "page_span": 100
+      },
+      {
+        "part": null,
+        "title": "8. Dataset Engineering",
+        "start_page": 694,
+        "end_page": 772,
+        "subheadings": [
+          {
+            "title": "Data Curation",
+            "page": 697
+          },
+          {
+            "title": "Data Augmentation and Synthesis",
+            "page": 726
+          },
+          {
+            "title": "Data Processing",
+            "page": 755
+          },
+          {
+            "title": "Summary",
+            "page": 768
+          }
+        ],
+        "page_span": 79
+      },
+      {
+        "part": null,
+        "title": "9. Inference Optimization",
+        "start_page": 773,
+        "end_page": 851,
+        "subheadings": [
+          {
+            "title": "Understanding Inference Optimization",
+            "page": 775
+          },
+          {
+            "title": "Inference Optimization",
+            "page": 808
+          },
+          {
+            "title": "Summary",
+            "page": 845
+          }
+        ],
+        "page_span": 79
+      },
+      {
+        "part": null,
+        "title": "10. AI Engineering Architecture and User Feedback",
+        "start_page": 852,
+        "end_page": 991,
+        "subheadings": [
+          {
+            "title": "AI Engineering Architecture",
+            "page": 853
+          },
+          {
+            "title": "User Feedback",
+            "page": 894
+          },
+          {
+            "title": "Summary",
+            "page": 925
+          }
+        ],
+        "page_span": 140
+      }
+    ]
+  },
+  {
+    "filename": "C++ For DUMMIES.pdf",
+    "path": "d:\\uni\\other\\C++ For DUMMIES.pdf",
+    "size_mb": 7.71,
+    "page_count": 435,
+    "metadata": {
+      "title": "C++ for Dummies",
+      "author": "Davis, Stephen R."
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 330,
+    "chapter_count": 30,
+    "chapters": [
+      {
+        "part": "Part I: Introduction to C++ Programming",
+        "title": "Chapter 1: Writing Your First C++ Program",
+        "start_page": 26,
+        "end_page": 43,
+        "subheadings": [
+          {
+            "title": "Grasping C++ Concepts",
+            "page": 27
+          },
+          {
+            "title": "Installing Dev-C++",
+            "page": 29
+          },
+          {
+            "title": "Creating Your First C++ Program",
+            "page": 33
+          },
+          {
+            "title": "Executing Your Program",
+            "page": 37
+          },
+          {
+            "title": "Reviewing the Annotated Program",
+            "page": 38
+          },
+          {
+            "title": "Calculating Expressions",
+            "page": 42
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part I: Introduction to C++ Programming",
+        "title": "Chapter 2: Declaring Variables Constantly",
+        "start_page": 44,
+        "end_page": 55,
+        "subheadings": [
+          {
+            "title": "Declaring Variables",
+            "page": 44
+          },
+          {
+            "title": "Declaring Different Types of Variables",
+            "page": 45
+          },
+          {
+            "title": "Declaring Variable Types",
+            "page": 50
+          },
+          {
+            "title": "Are These Calculations Really Logical?",
+            "page": 53
+          },
+          {
+            "title": "Mixed Mode Expressions",
+            "page": 53
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part I: Introduction to C++ Programming",
+        "title": "Chapter 3: Performing Mathematical Operations",
+        "start_page": 56,
+        "end_page": 63,
+        "subheadings": [
+          {
+            "title": "Performing Simple Binary Arithmetic",
+            "page": 57
+          },
+          {
+            "title": "Decomposing Expressions",
+            "page": 58
+          },
+          {
+            "title": "Determining the Order of Operations",
+            "page": 59
+          },
+          {
+            "title": "Performing Unary Operations",
+            "page": 60
+          },
+          {
+            "title": "Using Assignment Operators",
+            "page": 62
+          }
+        ],
+        "page_span": 8
+      },
+      {
+        "part": "Part I: Introduction to C++ Programming",
+        "title": "Chapter 4: Performing Logical Operations",
+        "start_page": 64,
+        "end_page": 77,
+        "subheadings": [
+          {
+            "title": "Why Mess with Logical Operations?",
+            "page": 64
+          },
+          {
+            "title": "Using the Simple Logical Operators",
+            "page": 65
+          },
+          {
+            "title": "Expressing Binary Numbers",
+            "page": 70
+          },
+          {
+            "title": "Performing Bitwise Logical Operations",
+            "page": 73
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part I: Introduction to C++ Programming",
+        "title": "Chapter 5: Controlling Program Flow",
+        "start_page": 78,
+        "end_page": 95,
+        "subheadings": [
+          {
+            "title": "Controlling Program Flow with the Branch Commands",
+            "page": 78
+          },
+          {
+            "title": "Executing Loops in a Program",
+            "page": 80
+          },
+          {
+            "title": "Nesting Control Commands",
+            "page": 90
+          },
+          {
+            "title": "Switching to a Different Subject?",
+            "page": 91
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part II: Becoming a Functional C++ Programmer",
+        "title": "Chapter 6: Creating Functions",
+        "start_page": 96,
+        "end_page": 109,
+        "subheadings": [
+          {
+            "title": "Writing and Using a Function",
+            "page": 96
+          },
+          {
+            "title": "Understanding the Details of Functions",
+            "page": 100
+          },
+          {
+            "title": "Overloading Function Names",
+            "page": 104
+          },
+          {
+            "title": "Defining Function Prototypes",
+            "page": 106
+          },
+          {
+            "title": "Variable Storage Types",
+            "page": 108
+          },
+          {
+            "title": "Including Include Files",
+            "page": 108
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part II: Becoming a Functional C++ Programmer",
+        "title": "Chapter 7: Storing Sequences in Arrays",
+        "start_page": 110,
+        "end_page": 125,
+        "subheadings": [
+          {
+            "title": "Considering the Need for Arrays",
+            "page": 110
+          },
+          {
+            "title": "Using Arrays of Characters",
+            "page": 117
+          },
+          {
+            "title": "Manipulating Strings with Character",
+            "page": 120
+          },
+          {
+            "title": "String-ing Along Variables",
+            "page": 123
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part II: Becoming a Functional C++ Programmer",
+        "title": "Chapter 8: Taking a First Look at C++ Pointers",
+        "start_page": 126,
+        "end_page": 141,
+        "subheadings": [
+          {
+            "title": "Variable Size",
+            "page": 126
+          },
+          {
+            "title": "What's in an Address?",
+            "page": 127
+          },
+          {
+            "title": "Address Operators",
+            "page": 128
+          },
+          {
+            "title": "Using Pointer Variables",
+            "page": 129
+          },
+          {
+            "title": "Passing Pointers to Functions",
+            "page": 134
+          },
+          {
+            "title": "Making Use of a Block of Memory Called the Heap",
+            "page": 136
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part II: Becoming a Functional C++ Programmer",
+        "title": "Chapter 9: Taking a Second Look at C++ Pointers",
+        "start_page": 142,
+        "end_page": 155,
+        "subheadings": [
+          {
+            "title": "Defining Operations on Pointer Variables",
+            "page": 142
+          },
+          {
+            "title": "Declaring and Using Arrays of Pointers",
+            "page": 150
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part II: Becoming a Functional C++ Programmer",
+        "title": "Chapter 10: Debugging C++",
+        "start_page": 156,
+        "end_page": 173,
+        "subheadings": [
+          {
+            "title": "Identifying Types of Errors",
+            "page": 156
+          },
+          {
+            "title": "Choosing the WRITE Technique for the Problem",
+            "page": 157
+          },
+          {
+            "title": "Calling for the Debugger",
+            "page": 163
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 11: Examining Object-Oriented Programming",
+        "start_page": 174,
+        "end_page": 177,
+        "subheadings": [
+          {
+            "title": "Abstracting Microwave Ovens",
+            "page": 174
+          },
+          {
+            "title": "Classifying Microwave Ovens",
+            "page": 176
+          },
+          {
+            "title": "Why Classify?",
+            "page": 177
+          }
+        ],
+        "page_span": 4
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 12: Adding Class to C++",
+        "start_page": 178,
+        "end_page": 183,
+        "subheadings": [
+          {
+            "title": "Introducing the Class",
+            "page": 178
+          },
+          {
+            "title": "The Format of a Class",
+            "page": 179
+          },
+          {
+            "title": "Accessing the Members of a Class",
+            "page": 180
+          }
+        ],
+        "page_span": 6
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 13: Making Classes Work",
+        "start_page": 184,
+        "end_page": 199,
+        "subheadings": [
+          {
+            "title": "Activating Our Objects",
+            "page": 185
+          },
+          {
+            "title": "Adding a Member Function",
+            "page": 186
+          },
+          {
+            "title": "Calling a Member Function",
+            "page": 188
+          },
+          {
+            "title": "Scope Resolution (And I Don't Mean How Well Your Microscope Works)",
+            "page": 192
+          },
+          {
+            "title": "Defining a Member Function in the Class",
+            "page": 194
+          },
+          {
+            "title": "Keeping a Member Function After Class",
+            "page": 196
+          },
+          {
+            "title": "Overloading Member Functions",
+            "page": 198
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 14: Point and Stare at Objects",
+        "start_page": 200,
+        "end_page": 217,
+        "subheadings": [
+          {
+            "title": "Defining Arrays of and Pointers to Simple Things",
+            "page": 200
+          },
+          {
+            "title": "Declaring Arrays of Objects",
+            "page": 201
+          },
+          {
+            "title": "Declaring Pointers to Objects",
+            "page": 202
+          },
+          {
+            "title": "Passing Objects to Functions",
+            "page": 204
+          },
+          {
+            "title": "Why Bother with Either Pointers or References?",
+            "page": 209
+          },
+          {
+            "title": "Returning to the Heap",
+            "page": 209
+          },
+          {
+            "title": "Comparing Pointers to References",
+            "page": 210
+          },
+          {
+            "title": "Why Not Use References Rather Than Pointers?",
+            "page": 210
+          },
+          {
+            "title": "Linking Up with Linked Lists",
+            "page": 212
+          },
+          {
+            "title": "A Ray of Hope: A List of Containers Linked to the C++ Library",
+            "page": 217
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 15: Protecting Members: Do Not Disturb",
+        "start_page": 218,
+        "end_page": 225,
+        "subheadings": [
+          {
+            "title": "Protecting Members",
+            "page": 218
+          },
+          {
+            "title": "Making an Argument for Using Protected Members",
+            "page": 221
+          },
+          {
+            "title": "Giving Non-Member Functions Access to Protected Members",
+            "page": 222
+          }
+        ],
+        "page_span": 8
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 16: \"Why Do You Build Me Up,Just to Tear Me Down, Baby?\"",
+        "start_page": 226,
+        "end_page": 237,
+        "subheadings": [
+          {
+            "title": "Creating Objects",
+            "page": 226
+          },
+          {
+            "title": "Using Constructors",
+            "page": 227
+          },
+          {
+            "title": "Dissecting a Destructor",
+            "page": 234
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 17: Making Constructive Arguments",
+        "start_page": 238,
+        "end_page": 255,
+        "subheadings": [
+          {
+            "title": "Outfitting Constructors with Arguments",
+            "page": 238
+          },
+          {
+            "title": "Placing Too Many Demands on the Carpenter:Overloading the Constructor",
+            "page": 240
+          },
+          {
+            "title": "Defaulting Default Constructors",
+            "page": 244
+          },
+          {
+            "title": "Constructing Class Members",
+            "page": 245
+          },
+          {
+            "title": "Constructing the Order of Construction",
+            "page": 250
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 18: Copying the Copy Copy Copy Constructor",
+        "start_page": 256,
+        "end_page": 267,
+        "subheadings": [
+          {
+            "title": "Copying an Object",
+            "page": 256
+          },
+          {
+            "title": "The Automatic Copy Constructor",
+            "page": 259
+          },
+          {
+            "title": "Creating Shallow Copies versus Deep Copies",
+            "page": 261
+          },
+          {
+            "title": "It's a Long Way to Temporaries",
+            "page": 265
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part III: Introduction to Classes",
+        "title": "Chapter 19: Static Members: Can Fabric Softener Help?",
+        "start_page": 268,
+        "end_page": 277,
+        "subheadings": [
+          {
+            "title": "Defining a Static Member",
+            "page": 268
+          },
+          {
+            "title": "Declaring Static Member Functions",
+            "page": 272
+          },
+          {
+            "title": "What Is This About, Anyway?",
+            "page": 275
+          }
+        ],
+        "page_span": 10
+      },
+      {
+        "part": "Part IV: Inheritance",
+        "title": "Chapter 20: Inheriting a Class",
+        "start_page": 278,
+        "end_page": 285,
+        "subheadings": [
+          {
+            "title": "Do I Need My Inheritance?",
+            "page": 279
+          },
+          {
+            "title": "How Does a Class Inherit?",
+            "page": 280
+          },
+          {
+            "title": "Having a HAS_A Relationship",
+            "page": 284
+          }
+        ],
+        "page_span": 8
+      },
+      {
+        "part": "Part IV: Inheritance",
+        "title": "Chapter 21: Examining Virtual Member Functions: Are They for Real?",
+        "start_page": 286,
+        "end_page": 303,
+        "subheadings": [
+          {
+            "title": "Why You Need Polymorphism",
+            "page": 289
+          },
+          {
+            "title": "How Polymorphism Works",
+            "page": 291
+          },
+          {
+            "title": "When Is a Virtual Function Not?",
+            "page": 293
+          },
+          {
+            "title": "Considering Virtual Considerations",
+            "page": 1
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part IV: Inheritance",
+        "title": "Chapter 22: Factoring Classes",
+        "start_page": 304,
+        "end_page": 321,
+        "subheadings": [
+          {
+            "title": "Factoring",
+            "page": 1
+          },
+          {
+            "title": "Implementing Abstract Classes",
+            "page": 301
+          },
+          {
+            "title": "Factoring C++ Source Code",
+            "page": 308
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": "Part V: Optional Features",
+        "title": "Chapter 23: A New Assignment Operator, Should You Decide to Accept It",
+        "start_page": 322,
+        "end_page": 329,
+        "subheadings": [
+          {
+            "title": "Comparing Operators with Functions",
+            "page": 322
+          },
+          {
+            "title": "Inserting a New Operator",
+            "page": 323
+          },
+          {
+            "title": "Creating Shallow Copies Is a Deep Problem",
+            "page": 324
+          },
+          {
+            "title": "Overloading the Assignment Operator",
+            "page": 325
+          },
+          {
+            "title": "Protecting the Escape Hatch",
+            "page": 328
+          }
+        ],
+        "page_span": 8
+      },
+      {
+        "part": "Part V: Optional Features",
+        "title": "Chapter 24: Using Stream I/O",
+        "start_page": 330,
+        "end_page": 345,
+        "subheadings": [
+          {
+            "title": "How Stream I/O Works",
+            "page": 330
+          },
+          {
+            "title": "The fstream Subclasses",
+            "page": 332
+          },
+          {
+            "title": "Reading Directly from a Stream",
+            "page": 337
+          },
+          {
+            "title": "What's Up with endl?",
+            "page": 339
+          },
+          {
+            "title": "Using the strstream Subclasses",
+            "page": 339
+          },
+          {
+            "title": "Manipulating Manipulators",
+            "page": 342
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": "Part V: Optional Features",
+        "title": "Chapter 25: Handling Errors - Exceptions",
+        "start_page": 346,
+        "end_page": 355,
+        "subheadings": [
+          {
+            "title": "Justifying a New Error Mechanism?",
+            "page": 348
+          },
+          {
+            "title": "Examining the Exception Mechanism",
+            "page": 349
+          },
+          {
+            "title": "What Kinds of Things Can I Throw?",
+            "page": 352
+          }
+        ],
+        "page_span": 10
+      },
+      {
+        "part": "Part V: Optional Features",
+        "title": "Chapter 26: Inheriting Multiple Inheritance",
+        "start_page": 356,
+        "end_page": 367,
+        "subheadings": [
+          {
+            "title": "Describing the Multiple Inheritance Mechanism",
+            "page": 356
+          },
+          {
+            "title": "Straightening Out Inheritance Ambiguities",
+            "page": 358
+          },
+          {
+            "title": "Adding Virtual Inheritance",
+            "page": 359
+          },
+          {
+            "title": "Constructing the Objects of Multiple Inheritance",
+            "page": 366
+          },
+          {
+            "title": "Voicing a Contrary Opinion",
+            "page": 366
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part V: Optional Features",
+        "title": "Chapter 27: Tempting C++ Templates",
+        "start_page": 368,
+        "end_page": 379,
+        "subheadings": [
+          {
+            "title": "Generalizing a Function into a Template",
+            "page": 370
+          },
+          {
+            "title": "Template Classes",
+            "page": 372
+          },
+          {
+            "title": "Do I Really Need Template Classes?",
+            "page": 375
+          },
+          {
+            "title": "Tips for Using Templates",
+            "page": 378
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": "Part V: Optional Features",
+        "title": "Chapter 28: Standardizing on the Standard Template Library",
+        "start_page": 380,
+        "end_page": 393,
+        "subheadings": [
+          {
+            "title": "The string Container",
+            "page": 381
+          },
+          {
+            "title": "The list Containers",
+            "page": 383
+          },
+          {
+            "title": "Iterators",
+            "page": 385
+          },
+          {
+            "title": "Using Maps",
+            "page": 388
+          }
+        ],
+        "page_span": 14
+      },
+      {
+        "part": "Part VI: The Part of Tens",
+        "title": "Chapter 29: Ten Ways to Avoid Adding Bugs to Your Program",
+        "start_page": 394,
+        "end_page": 401,
+        "subheadings": [
+          {
+            "title": "Enabling All Warnings and Error Messages",
+            "page": 394
+          },
+          {
+            "title": "Insisting on Clean Compiles",
+            "page": 395
+          },
+          {
+            "title": "Adopting a Clear and Consistent Coding Style",
+            "page": 396
+          },
+          {
+            "title": "Limiting the Visibility",
+            "page": 396
+          },
+          {
+            "title": "Commenting Your Code While You Write It",
+            "page": 398
+          },
+          {
+            "title": "Single-Stepping Every Path at Least Once",
+            "page": 398
+          },
+          {
+            "title": "Avoid Overloading Operators",
+            "page": 399
+          },
+          {
+            "title": "Heap Handling",
+            "page": 399
+          },
+          {
+            "title": "Using Exceptions to Handle Errors",
+            "page": 399
+          },
+          {
+            "title": "Avoiding Multiple Inheritance",
+            "page": 400
+          }
+        ],
+        "page_span": 8
+      },
+      {
+        "part": "Part VI: The Part of Tens",
+        "title": "Chapter 30: The Ten Most Important Optional Features of Dev-C++",
+        "start_page": 402,
+        "end_page": 435,
+        "subheadings": [
+          {
+            "title": "Customize Editor Settings to Your Taste",
+            "page": 402
+          },
+          {
+            "title": "Highlight Matching Braces/Parentheses",
+            "page": 403
+          },
+          {
+            "title": "Enable Exception Handling",
+            "page": 404
+          },
+          {
+            "title": "Include Debugging Information (Sometimes)",
+            "page": 404
+          },
+          {
+            "title": "Create a Project File",
+            "page": 405
+          },
+          {
+            "title": "Customize the Help Menu",
+            "page": 405
+          },
+          {
+            "title": "Reset Breakpoints after Editing the File",
+            "page": 405
+          },
+          {
+            "title": "Avoid Illegal Filenames",
+            "page": 406
+          },
+          {
+            "title": "Include #include Files in Your Project",
+            "page": 406
+          },
+          {
+            "title": "Executing the Profiler",
+            "page": 406
+          },
+          {
+            "title": "Development tools",
+            "page": 413
+          },
+          {
+            "title": "Program source code",
+            "page": 414
+          }
+        ],
+        "page_span": 34
+      }
+    ]
+  },
+  {
+    "filename": "C++ Programming-book-and-source-1.pdf",
+    "path": "d:\\uni\\other\\C++ Programming-book-and-source-1.pdf",
+    "size_mb": 4.58,
+    "page_count": 516,
+    "metadata": {
+      "title": "",
+      "author": ""
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 361,
+    "chapter_count": 10,
+    "chapters": [
+      {
+        "part": null,
+        "title": "Chapter 1: Starting with C++",
+        "start_page": 24,
+        "end_page": 64,
+        "subheadings": [
+          {
+            "title": "What will you find in this chapter?",
+            "page": 25
+          },
+          {
+            "title": "What is C++?",
+            "page": 25
+          },
+          {
+            "title": "Installing Visual C++",
+            "page": 26
+          },
+          {
+            "title": "Examining C++ projects",
+            "page": 33
+          },
+          {
+            "title": "Writing a simple project",
+            "page": 56
+          },
+          {
+            "title": "Summary",
+            "page": 64
+          }
+        ],
+        "page_span": 41
+      },
+      {
+        "part": null,
+        "title": "Chapter 2: Understanding Language Features",
+        "start_page": 65,
+        "end_page": 112,
+        "subheadings": [
+          {
+            "title": "Writing C++",
+            "page": 65
+          },
+          {
+            "title": "Using operators",
+            "page": 85
+          },
+          {
+            "title": "Controlling execution flow",
+            "page": 93
+          },
+          {
+            "title": "Using C++ language features",
+            "page": 105
+          },
+          {
+            "title": "Summary",
+            "page": 112
+          }
+        ],
+        "page_span": 48
+      },
+      {
+        "part": null,
+        "title": "Chapter 3: Exploring C++ Types",
+        "start_page": 113,
+        "end_page": 165,
+        "subheadings": [
+          {
+            "title": "Exploring built-in types",
+            "page": 113
+          },
+          {
+            "title": "Converting between types",
+            "page": 149
+          },
+          {
+            "title": "Using C++ types",
+            "page": 157
+          },
+          {
+            "title": "Summary",
+            "page": 165
+          }
+        ],
+        "page_span": 53
+      },
+      {
+        "part": null,
+        "title": "Chapter 4: Working with Memory, Arrays, and Pointers",
+        "start_page": 166,
+        "end_page": 214,
+        "subheadings": [
+          {
+            "title": "Using memory in C++",
+            "page": 166
+          },
+          {
+            "title": "Using arrays",
+            "page": 174
+          },
+          {
+            "title": "Using pointers in C++",
+            "page": 182
+          },
+          {
+            "title": "Allocating memory in code",
+            "page": 186
+          },
+          {
+            "title": "Memory and the C++ Standard Library",
+            "page": 193
+          },
+          {
+            "title": "References",
+            "page": 195
+          },
+          {
+            "title": "Using pointers in practice",
+            "page": 204
+          },
+          {
+            "title": "Summary",
+            "page": 214
+          }
+        ],
+        "page_span": 49
+      },
+      {
+        "part": null,
+        "title": "Chapter 5: Using Functions",
+        "start_page": 215,
+        "end_page": 262,
+        "subheadings": [
+          {
+            "title": "Defining C++ functions",
+            "page": 215
+          },
+          {
+            "title": "Using function parameters",
+            "page": 220
+          },
+          {
+            "title": "Function features",
+            "page": 226
+          },
+          {
+            "title": "Designing functions",
+            "page": 233
+          },
+          {
+            "title": "Function pointers",
+            "page": 235
+          },
+          {
+            "title": "Templated functions",
+            "page": 239
+          },
+          {
+            "title": "Overloaded operators",
+            "page": 248
+          },
+          {
+            "title": "Using functions in C++",
+            "page": 256
+          },
+          {
+            "title": "Summary",
+            "page": 261
+          }
+        ],
+        "page_span": 48
+      },
+      {
+        "part": null,
+        "title": "Chapter 6: Classes",
+        "start_page": 263,
+        "end_page": 311,
+        "subheadings": [
+          {
+            "title": "Writing classes",
+            "page": 263
+          },
+          {
+            "title": "Using objects with pointers",
+            "page": 285
+          },
+          {
+            "title": "Templates",
+            "page": 304
+          },
+          {
+            "title": "Using classes",
+            "page": 306
+          },
+          {
+            "title": "Summary",
+            "page": 311
+          }
+        ],
+        "page_span": 49
+      },
+      {
+        "part": null,
+        "title": "Chapter 7: Introduction to Object-Orientated Programming",
+        "start_page": 312,
+        "end_page": 370,
+        "subheadings": [
+          {
+            "title": "Inheritance and composition",
+            "page": 312
+          },
+          {
+            "title": "Introducing polymorphism",
+            "page": 327
+          },
+          {
+            "title": "Using polymorphism",
+            "page": 355
+          },
+          {
+            "title": "Summary",
+            "page": 370
+          }
+        ],
+        "page_span": 59
+      },
+      {
+        "part": null,
+        "title": "Chapter 8: Using the Standard Library Containers",
+        "start_page": 371,
+        "end_page": 417,
+        "subheadings": [
+          {
+            "title": "Working with pairs and tuples",
+            "page": 371
+          },
+          {
+            "title": "Containers",
+            "page": 374
+          },
+          {
+            "title": "Algorithms",
+            "page": 395
+          },
+          {
+            "title": "Using the numeric libraries",
+            "page": 406
+          },
+          {
+            "title": "Using the Standard Library",
+            "page": 410
+          },
+          {
+            "title": "Summary",
+            "page": 417
+          }
+        ],
+        "page_span": 47
+      },
+      {
+        "part": null,
+        "title": "Chapter 9: Using Strings",
+        "start_page": 418,
+        "end_page": 460,
+        "subheadings": [
+          {
+            "title": "Using the string class as a container",
+            "page": 418
+          },
+          {
+            "title": "Internationalization",
+            "page": 424
+          },
+          {
+            "title": "Strings and numbers",
+            "page": 429
+          },
+          {
+            "title": "Using stream classes",
+            "page": 430
+          },
+          {
+            "title": "Using regular expressions",
+            "page": 441
+          },
+          {
+            "title": "Using strings",
+            "page": 450
+          },
+          {
+            "title": "Summary",
+            "page": 460
+          }
+        ],
+        "page_span": 43
+      },
+      {
+        "part": null,
+        "title": "Chapter 10: Diagnostics and Debugging",
+        "start_page": 461,
+        "end_page": 516,
+        "subheadings": [
+          {
+            "title": "Preparing your code",
+            "page": 461
+          },
+          {
+            "title": "Application termination",
+            "page": 482
+          },
+          {
+            "title": "Error values",
+            "page": 483
+          },
+          {
+            "title": "C++ exceptions",
+            "page": 487
+          },
+          {
+            "title": "Summary",
+            "page": 508
+          }
+        ],
+        "page_span": 56
+      }
+    ]
+  },
+  {
+    "filename": "C.pdf",
+    "path": "d:\\uni\\other\\C.pdf",
+    "size_mb": 3.58,
+    "page_count": 290,
+    "metadata": {
+      "title": "",
+      "author": "vce-IT"
+    },
+    "toc_source": "heuristic",
+    "toc_entry_count": 0,
+    "chapter_count": 5,
+    "chapters": [
+      {
+        "part": null,
+        "title": "UNIT I: Computer systems:",
+        "start_page": 2,
+        "end_page": 53,
+        "subheadings": [],
+        "page_span": 52
+      },
+      {
+        "part": null,
+        "title": "UNIT II: STATEMENTS",
+        "start_page": 54,
+        "end_page": 131,
+        "subheadings": [],
+        "page_span": 78
+      },
+      {
+        "part": null,
+        "title": "UNIT – III: FUNCTIONS:",
+        "start_page": 132,
+        "end_page": 237,
+        "subheadings": [],
+        "page_span": 106
+      },
+      {
+        "part": null,
+        "title": "UNIT IV: STRUCTURES, UNIONS, ENUMERATIONS AND TYPEDEF",
+        "start_page": 238,
+        "end_page": 269,
+        "subheadings": [],
+        "page_span": 32
+      },
+      {
+        "part": null,
+        "title": "UNIT – V: FILE",
+        "start_page": 270,
+        "end_page": 290,
+        "subheadings": [],
+        "page_span": 21
+      }
+    ]
+  },
+  {
+    "filename": "Data Structures and Algorithms in Python.pdf",
+    "path": "d:\\uni\\other\\Data Structures and Algorithms in Python.pdf",
+    "size_mb": 5.62,
+    "page_count": 770,
+    "metadata": {
+      "title": "Data Structures and Algorithms in Python",
+      "author": "Michael T. Goodrich"
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 316,
+    "chapter_count": 15,
+    "chapters": [
+      {
+        "part": null,
+        "title": "1 Python Primer",
+        "start_page": 23,
+        "end_page": 77,
+        "subheadings": [
+          {
+            "title": "1.1 Python Overview",
+            "page": 24
+          },
+          {
+            "title": "1.2 Objects in Python",
+            "page": 26
+          },
+          {
+            "title": "1.3 Expressions, Operators, and Precedence",
+            "page": 34
+          },
+          {
+            "title": "1.4 Control Flow",
+            "page": 40
+          },
+          {
+            "title": "1.5 Functions",
+            "page": 45
+          },
+          {
+            "title": "1.6 Simple Input and Output",
+            "page": 52
+          },
+          {
+            "title": "1.7 Exception Handling",
+            "page": 55
+          },
+          {
+            "title": "1.8 Iterators and Generators",
+            "page": 61
+          },
+          {
+            "title": "1.9 Additional Python Conveniences",
+            "page": 64
+          },
+          {
+            "title": "1.10 Scopes and Namespaces",
+            "page": 68
+          },
+          {
+            "title": "1.11 Modules and the Import Statement",
+            "page": 70
+          },
+          {
+            "title": "1.12 Exercises",
+            "page": 73
+          }
+        ],
+        "page_span": 55
+      },
+      {
+        "part": null,
+        "title": "2 Object-Oriented Programming",
+        "start_page": 78,
+        "end_page": 130,
+        "subheadings": [
+          {
+            "title": "2.1 Goals, Principles, and Patterns",
+            "page": 79
+          },
+          {
+            "title": "2.2 Software Development",
+            "page": 84
+          },
+          {
+            "title": "2.3 Class Definitions",
+            "page": 91
+          },
+          {
+            "title": "2.4 Inheritance",
+            "page": 104
+          },
+          {
+            "title": "2.5 Namespaces and Object-Orientation",
+            "page": 118
+          },
+          {
+            "title": "2.6 Shallow and Deep Copying",
+            "page": 123
+          },
+          {
+            "title": "2.7 Exercises",
+            "page": 125
+          }
+        ],
+        "page_span": 53
+      },
+      {
+        "part": null,
+        "title": "3 Algorithm Analysis",
+        "start_page": 131,
+        "end_page": 169,
+        "subheadings": [
+          {
+            "title": "3.1 Experimental Studies",
+            "page": 133
+          },
+          {
+            "title": "3.2 The Seven Functions Used in This Book",
+            "page": 137
+          },
+          {
+            "title": "3.3 Asymptotic Analysis",
+            "page": 145
+          },
+          {
+            "title": "3.4 Simple Justification Techniques",
+            "page": 159
+          },
+          {
+            "title": "3.5 Exercises",
+            "page": 163
+          }
+        ],
+        "page_span": 39
+      },
+      {
+        "part": null,
+        "title": "4 Recursion",
+        "start_page": 170,
+        "end_page": 204,
+        "subheadings": [
+          {
+            "title": "4.1 Illustrative Examples",
+            "page": 172
+          },
+          {
+            "title": "4.2 Analyzing Recursive Algorithms",
+            "page": 183
+          },
+          {
+            "title": "4.3 Recursion Run Amok",
+            "page": 187
+          },
+          {
+            "title": "4.4 Further Examples of Recursion",
+            "page": 191
+          },
+          {
+            "title": "4.5 Designing Recursive Algorithms",
+            "page": 199
+          },
+          {
+            "title": "4.6 Eliminating Tail Recursion",
+            "page": 200
+          },
+          {
+            "title": "4.7 Exercises",
+            "page": 202
+          }
+        ],
+        "page_span": 35
+      },
+      {
+        "part": null,
+        "title": "5 Array-Based Sequences",
+        "start_page": 205,
+        "end_page": 249,
+        "subheadings": [
+          {
+            "title": "5.1 Python’s Sequence Types",
+            "page": 206
+          },
+          {
+            "title": "5.2 Low-Level Arrays",
+            "page": 207
+          },
+          {
+            "title": "5.3 Dynamic Arrays and Amortization",
+            "page": 214
+          },
+          {
+            "title": "5.4 Efficiency of Python’s Sequence Types",
+            "page": 224
+          },
+          {
+            "title": "5.5 Using Array-Based Sequences",
+            "page": 232
+          },
+          {
+            "title": "5.6 Multidimensional Data Sets",
+            "page": 241
+          },
+          {
+            "title": "5.7 Exercises",
+            "page": 246
+          }
+        ],
+        "page_span": 45
+      },
+      {
+        "part": null,
+        "title": "6 Stacks, Queues, and Deques",
+        "start_page": 250,
+        "end_page": 276,
+        "subheadings": [
+          {
+            "title": "6.1 Stacks",
+            "page": 251
+          },
+          {
+            "title": "6.2 Queues",
+            "page": 261
+          },
+          {
+            "title": "6.3 Double-Ended Queues",
+            "page": 269
+          },
+          {
+            "title": "6.4 Exercises",
+            "page": 272
+          }
+        ],
+        "page_span": 27
+      },
+      {
+        "part": null,
+        "title": "7 Linked Lists",
+        "start_page": 277,
+        "end_page": 320,
+        "subheadings": [
+          {
+            "title": "7.1 Singly Linked Lists",
+            "page": 278
+          },
+          {
+            "title": "7.2 Circularly Linked Lists",
+            "page": 288
+          },
+          {
+            "title": "7.3 Doubly Linked Lists",
+            "page": 292
+          },
+          {
+            "title": "7.4 The Positional List ADT",
+            "page": 299
+          },
+          {
+            "title": "7.5 Sorting a Positional List",
+            "page": 307
+          },
+          {
+            "title": "7.6 Case Study: Maintaining Access Frequencies",
+            "page": 308
+          },
+          {
+            "title": "7.7 Link-Based vs. Array-Based Sequences",
+            "page": 314
+          },
+          {
+            "title": "7.8 Exercises",
+            "page": 316
+          }
+        ],
+        "page_span": 44
+      },
+      {
+        "part": null,
+        "title": "8 Trees",
+        "start_page": 321,
+        "end_page": 383,
+        "subheadings": [
+          {
+            "title": "8.1 General Trees",
+            "page": 322
+          },
+          {
+            "title": "8.2 Binary Trees",
+            "page": 333
+          },
+          {
+            "title": "8.3 Implementing Trees",
+            "page": 339
+          },
+          {
+            "title": "8.4 Tree Traversal Algorithms",
+            "page": 350
+          },
+          {
+            "title": "8.5 Case Study: An Expression Tree",
+            "page": 370
+          },
+          {
+            "title": "8.6 Exercises",
+            "page": 374
+          }
+        ],
+        "page_span": 63
+      },
+      {
+        "part": null,
+        "title": "9 Priority Queues",
+        "start_page": 384,
+        "end_page": 422,
+        "subheadings": [
+          {
+            "title": "9.1 The Priority Queue Abstract Data Type",
+            "page": 385
+          },
+          {
+            "title": "9.2 Implementing a Priority Queue",
+            "page": 387
+          },
+          {
+            "title": "9.3 Heaps",
+            "page": 392
+          },
+          {
+            "title": "9.4 Sorting with a Priority Queue",
+            "page": 407
+          },
+          {
+            "title": "9.5 Adaptable Priority Queues",
+            "page": 412
+          },
+          {
+            "title": "9.6 Exercises",
+            "page": 417
+          }
+        ],
+        "page_span": 39
+      },
+      {
+        "part": null,
+        "title": "10 Maps, Hash Tables, and Skip Lists",
+        "start_page": 423,
+        "end_page": 480,
+        "subheadings": [
+          {
+            "title": "10.1 Maps and Dictionaries",
+            "page": 424
+          },
+          {
+            "title": "10.2 Hash Tables",
+            "page": 432
+          },
+          {
+            "title": "10.3 Sorted Maps",
+            "page": 449
+          },
+          {
+            "title": "10.4 Skip Lists",
+            "page": 459
+          },
+          {
+            "title": "10.5 Sets, Multisets, and Multimaps",
+            "page": 468
+          },
+          {
+            "title": "10.6 Exercises",
+            "page": 474
+          }
+        ],
+        "page_span": 58
+      },
+      {
+        "part": null,
+        "title": "11 Search Trees",
+        "start_page": 481,
+        "end_page": 557,
+        "subheadings": [
+          {
+            "title": "11.1 Binary Search Trees",
+            "page": 482
+          },
+          {
+            "title": "11.2 Balanced Search Trees",
+            "page": 497
+          },
+          {
+            "title": "11.3 AVL Trees",
+            "page": 503
+          },
+          {
+            "title": "11.3.2 Python Implementation",
+            "page": 510
+          },
+          {
+            "title": "11.4 Splay Trees",
+            "page": 512
+          },
+          {
+            "title": "11.5 (2,4) Trees",
+            "page": 524
+          },
+          {
+            "title": "11.6 Red-Black Trees",
+            "page": 534
+          },
+          {
+            "title": "11.7 Exercises",
+            "page": 550
+          }
+        ],
+        "page_span": 77
+      },
+      {
+        "part": null,
+        "title": "12 Sorting and Selection",
+        "start_page": 558,
+        "end_page": 602,
+        "subheadings": [
+          {
+            "title": "12.1 Why Study Sorting Algorithms?",
+            "page": 559
+          },
+          {
+            "title": "12.2 Merge-Sort",
+            "page": 560
+          },
+          {
+            "title": "12.3 Quick-Sort",
+            "page": 572
+          },
+          {
+            "title": "12.4 Studying Sorting through an Algorithmic Lens",
+            "page": 584
+          },
+          {
+            "title": "12.5 Comparing Sorting Algorithms",
+            "page": 589
+          },
+          {
+            "title": "12.6 Python’s Built-In Sorting Functions",
+            "page": 591
+          },
+          {
+            "title": "12.7 Selection",
+            "page": 593
+          },
+          {
+            "title": "12.8 Exercises",
+            "page": 596
+          }
+        ],
+        "page_span": 45
+      },
+      {
+        "part": null,
+        "title": "13 Text Processing",
+        "start_page": 603,
+        "end_page": 640,
+        "subheadings": [
+          {
+            "title": "13.1 Abundance of Digitized Text",
+            "page": 604
+          },
+          {
+            "title": "13.2 Pattern-Matching Algorithms",
+            "page": 606
+          },
+          {
+            "title": "13.3 Dynamic Programming",
+            "page": 616
+          },
+          {
+            "title": "13.4 Text Compression and the Greedy Method",
+            "page": 623
+          },
+          {
+            "title": "13.5 Tries",
+            "page": 626
+          },
+          {
+            "title": "13.6 Exercises",
+            "page": 635
+          }
+        ],
+        "page_span": 38
+      },
+      {
+        "part": null,
+        "title": "14 Graph Algorithms",
+        "start_page": 641,
+        "end_page": 718,
+        "subheadings": [
+          {
+            "title": "14.1 Graphs",
+            "page": 642
+          },
+          {
+            "title": "14.2 Data Structures for Graphs",
+            "page": 649
+          },
+          {
+            "title": "14.3 Graph Traversals",
+            "page": 660
+          },
+          {
+            "title": "14.4 Transitive Closure",
+            "page": 673
+          },
+          {
+            "title": "14.5 Directed Acyclic Graphs",
+            "page": 677
+          },
+          {
+            "title": "14.6 Shortest Paths",
+            "page": 681
+          },
+          {
+            "title": "14.7 Minimum Spanning Trees",
+            "page": 692
+          },
+          {
+            "title": "14.8 Exercises",
+            "page": 708
+          }
+        ],
+        "page_span": 78
+      },
+      {
+        "part": null,
+        "title": "15 Memory Management and B-Trees",
+        "start_page": 719,
+        "end_page": 770,
+        "subheadings": [
+          {
+            "title": "15.1 Memory Management",
+            "page": 720
+          },
+          {
+            "title": "15.2 Memory Hierarchies and Caching",
+            "page": 727
+          },
+          {
+            "title": "15.3 External Searching and B-Trees",
+            "page": 733
+          },
+          {
+            "title": "15.4 External-Memory Sorting",
+            "page": 737
+          },
+          {
+            "title": "15.5 Exercises",
+            "page": 739
+          }
+        ],
+        "page_span": 52
+      }
+    ]
+  },
+  {
+    "filename": "Eric_Matthes_Python_Crash_Course_A_Hands.pdf",
+    "path": "d:\\uni\\other\\Eric_Matthes_Python_Crash_Course_A_Hands.pdf",
+    "size_mb": 6.69,
+    "page_count": 548,
+    "metadata": {
+      "title": "",
+      "author": ""
+    },
+    "toc_source": "pdf_outline",
+    "toc_entry_count": 552,
+    "chapter_count": 20,
+    "chapters": [
+      {
+        "part": null,
+        "title": "Chapter 1: Getting Started",
+        "start_page": 41,
+        "end_page": 52,
+        "subheadings": [
+          {
+            "title": "Setting Up Your Programming Environment",
+            "page": 41
+          },
+          {
+            "title": "Python on Different Operating Systems",
+            "page": 43
+          },
+          {
+            "title": "Running a Hello World Program",
+            "page": 47
+          },
+          {
+            "title": "Troubleshooting",
+            "page": 49
+          },
+          {
+            "title": "Running Python Programs from a Terminal",
+            "page": 50
+          },
+          {
+            "title": "Summary",
+            "page": 51
+          }
+        ],
+        "page_span": 12
+      },
+      {
+        "part": null,
+        "title": "Chapter 2: Variables and Simple Data Types",
+        "start_page": 53,
+        "end_page": 70,
+        "subheadings": [
+          {
+            "title": "What Really Happens When You Run hello_world.py",
+            "page": 53
+          },
+          {
+            "title": "Variables",
+            "page": 54
+          },
+          {
+            "title": "Strings",
+            "page": 57
+          },
+          {
+            "title": "Numbers",
+            "page": 63
+          },
+          {
+            "title": "Comments",
+            "page": 67
+          },
+          {
+            "title": "The Zen of Python",
+            "page": 68
+          },
+          {
+            "title": "Summary",
+            "page": 70
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": null,
+        "title": "Chapter 3: Introducing Lists",
+        "start_page": 71,
+        "end_page": 86,
+        "subheadings": [
+          {
+            "title": "What Is a List?",
+            "page": 71
+          },
+          {
+            "title": "Changing, Adding, and Removing Elements",
+            "page": 74
+          },
+          {
+            "title": "Organizing a List",
+            "page": 81
+          },
+          {
+            "title": "Avoiding Index Errors When Working with Lists",
+            "page": 84
+          },
+          {
+            "title": "Summary",
+            "page": 86
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": null,
+        "title": "Chapter 4: Working with Lists",
+        "start_page": 87,
+        "end_page": 108,
+        "subheadings": [
+          {
+            "title": "Looping Through an Entire List",
+            "page": 87
+          },
+          {
+            "title": "Avoiding Indentation Errors",
+            "page": 91
+          },
+          {
+            "title": "Making Numerical Lists",
+            "page": 95
+          },
+          {
+            "title": "Working with Part of a List",
+            "page": 99
+          },
+          {
+            "title": "Tuples",
+            "page": 103
+          },
+          {
+            "title": "Styling Your Code",
+            "page": 106
+          },
+          {
+            "title": "Summary",
+            "page": 108
+          }
+        ],
+        "page_span": 22
+      },
+      {
+        "part": null,
+        "title": "Chapter 5: if Statements",
+        "start_page": 109,
+        "end_page": 128,
+        "subheadings": [
+          {
+            "title": "A Simple Example",
+            "page": 110
+          },
+          {
+            "title": "Conditional Tests",
+            "page": 110
+          },
+          {
+            "title": "if Statements",
+            "page": 116
+          },
+          {
+            "title": "Using if Statements with Lists",
+            "page": 123
+          },
+          {
+            "title": "Styling Your if Statements",
+            "page": 128
+          },
+          {
+            "title": "Summary",
+            "page": 128
+          }
+        ],
+        "page_span": 20
+      },
+      {
+        "part": null,
+        "title": "Chapter 6: Dictionaries",
+        "start_page": 129,
+        "end_page": 150,
+        "subheadings": [
+          {
+            "title": "A Simple Dictionary",
+            "page": 130
+          },
+          {
+            "title": "Working with Dictionaries",
+            "page": 130
+          },
+          {
+            "title": "Looping Through a Dictionary",
+            "page": 137
+          },
+          {
+            "title": "Nesting",
+            "page": 144
+          },
+          {
+            "title": "Summary",
+            "page": 150
+          }
+        ],
+        "page_span": 22
+      },
+      {
+        "part": null,
+        "title": "Chapter 7: User Input and while Loops",
+        "start_page": 151,
+        "end_page": 166,
+        "subheadings": [
+          {
+            "title": "How the input() Function Works",
+            "page": 152
+          },
+          {
+            "title": "Introducing while Loops",
+            "page": 156
+          },
+          {
+            "title": "Using a while Loop with Lists and Dictionaries",
+            "page": 162
+          },
+          {
+            "title": "Summary",
+            "page": 165
+          }
+        ],
+        "page_span": 16
+      },
+      {
+        "part": null,
+        "title": "Chapter 8: Functions",
+        "start_page": 167,
+        "end_page": 194,
+        "subheadings": [
+          {
+            "title": "Defining a Function",
+            "page": 168
+          },
+          {
+            "title": "Passing Arguments",
+            "page": 169
+          },
+          {
+            "title": "Return Values",
+            "page": 175
+          },
+          {
+            "title": "Passing a List",
+            "page": 181
+          },
+          {
+            "title": "Passing an Arbitrary Number of Arguments",
+            "page": 185
+          },
+          {
+            "title": "Storing Your Functions in Modules",
+            "page": 188
+          },
+          {
+            "title": "Styling Functions",
+            "page": 192
+          },
+          {
+            "title": "Summary",
+            "page": 193
+          }
+        ],
+        "page_span": 28
+      },
+      {
+        "part": null,
+        "title": "Chapter 9: Classes",
+        "start_page": 195,
+        "end_page": 220,
+        "subheadings": [
+          {
+            "title": "Creating and Using a Class",
+            "page": 196
+          },
+          {
+            "title": "Working with Classes and Instances",
+            "page": 200
+          },
+          {
+            "title": "Inheritance",
+            "page": 205
+          },
+          {
+            "title": "Importing Classes",
+            "page": 212
+          },
+          {
+            "title": "The Python Standard Library",
+            "page": 218
+          },
+          {
+            "title": "Styling Classes",
+            "page": 219
+          },
+          {
+            "title": "Summary",
+            "page": 220
+          }
+        ],
+        "page_span": 26
+      },
+      {
+        "part": null,
+        "title": "Chapter 10: Files and Exceptions",
+        "start_page": 221,
+        "end_page": 246,
+        "subheadings": [
+          {
+            "title": "Reading from a File",
+            "page": 222
+          },
+          {
+            "title": "Writing to a File",
+            "page": 229
+          },
+          {
+            "title": "Exceptions",
+            "page": 232
+          },
+          {
+            "title": "Storing Data",
+            "page": 240
+          },
+          {
+            "title": "Summary",
+            "page": 246
+          }
+        ],
+        "page_span": 26
+      },
+      {
+        "part": null,
+        "title": "Chapter 11: Testing Your Code",
+        "start_page": 247,
+        "end_page": 264,
+        "subheadings": [
+          {
+            "title": "Testing a Function",
+            "page": 248
+          },
+          {
+            "title": "Testing a Class",
+            "page": 254
+          },
+          {
+            "title": "Summary",
+            "page": 260
+          }
+        ],
+        "page_span": 18
+      },
+      {
+        "part": null,
+        "title": "Chapter 12: A Ship that Fires Bullets",
+        "start_page": 265,
+        "end_page": 292,
+        "subheadings": [
+          {
+            "title": "Planning Your Project",
+            "page": 266
+          },
+          {
+            "title": "Installing Pygame",
+            "page": 266
+          },
+          {
+            "title": "Starting the Game Project",
+            "page": 267
+          },
+          {
+            "title": "Adding the Ship Image",
+            "page": 270
+          },
+          {
+            "title": "Refactoring: The _check_events() and _update_screen() Methods",
+            "page": 274
+          },
+          {
+            "title": "Piloting the Ship",
+            "page": 276
+          },
+          {
+            "title": "A Quick Recap",
+            "page": 283
+          },
+          {
+            "title": "Shooting Bullets",
+            "page": 284
+          },
+          {
+            "title": "Summary",
+            "page": 291
+          }
+        ],
+        "page_span": 28
+      },
+      {
+        "part": null,
+        "title": "Chapter 13: Aliens!",
+        "start_page": 293,
+        "end_page": 316,
+        "subheadings": [
+          {
+            "title": "Reviewing the Project",
+            "page": 294
+          },
+          {
+            "title": "Creating the First Alien",
+            "page": 294
+          },
+          {
+            "title": "Building the Alien Fleet",
+            "page": 297
+          },
+          {
+            "title": "Making the Fleet Move",
+            "page": 303
+          },
+          {
+            "title": "Shooting Aliens",
+            "page": 306
+          },
+          {
+            "title": "Ending the Game",
+            "page": 310
+          },
+          {
+            "title": "Identifying When Parts of the Game Should Run",
+            "page": 315
+          },
+          {
+            "title": "Summary",
+            "page": 316
+          }
+        ],
+        "page_span": 24
+      },
+      {
+        "part": null,
+        "title": "Chapter 14: Scoring",
+        "start_page": 317,
+        "end_page": 342,
+        "subheadings": [
+          {
+            "title": "Adding the Play Button",
+            "page": 318
+          },
+          {
+            "title": "Leveling Up",
+            "page": 323
+          },
+          {
+            "title": "Scoring",
+            "page": 326
+          },
+          {
+            "title": "Summary",
+            "page": 340
+          }
+        ],
+        "page_span": 26
+      },
+      {
+        "part": null,
+        "title": "Chapter 15: Generating Data",
+        "start_page": 343,
+        "end_page": 370,
+        "subheadings": [
+          {
+            "title": "Installing Matplotlib",
+            "page": 344
+          },
+          {
+            "title": "Plotting a Simple Line Graph",
+            "page": 344
+          },
+          {
+            "title": "Random Walks",
+            "page": 353
+          },
+          {
+            "title": "Rolling Dice with Plotly",
+            "page": 361
+          },
+          {
+            "title": "Summary",
+            "page": 369
+          }
+        ],
+        "page_span": 28
+      },
+      {
+        "part": null,
+        "title": "Chapter 16: Downloading Data",
+        "start_page": 371,
+        "end_page": 396,
+        "subheadings": [
+          {
+            "title": "The CSV File Format",
+            "page": 372
+          },
+          {
+            "title": "Mapping Global Data Sets: JSON Format",
+            "page": 385
+          },
+          {
+            "title": "Summary",
+            "page": 396
+          }
+        ],
+        "page_span": 26
+      },
+      {
+        "part": null,
+        "title": "Chapter 17: Working with APIs",
+        "start_page": 397,
+        "end_page": 416,
+        "subheadings": [
+          {
+            "title": "Using a Web API",
+            "page": 397
+          },
+          {
+            "title": "Visualizing Repositories Using Plotly",
+            "page": 404
+          },
+          {
+            "title": "The Hacker News API",
+            "page": 410
+          },
+          {
+            "title": "Summary",
+            "page": 413
+          }
+        ],
+        "page_span": 20
+      },
+      {
+        "part": null,
+        "title": "Chapter 18: Getting Started with Django",
+        "start_page": 417,
+        "end_page": 446,
+        "subheadings": [
+          {
+            "title": "Setting Up a Project",
+            "page": 418
+          },
+          {
+            "title": "Starting an App",
+            "page": 422
+          },
+          {
+            "title": "Making Pages: The Learning Log Home Page",
+            "page": 432
+          },
+          {
+            "title": "Building Additional Pages",
+            "page": 436
+          },
+          {
+            "title": "Summary",
+            "page": 445
+          }
+        ],
+        "page_span": 30
+      },
+      {
+        "part": null,
+        "title": "Chapter 19: User Accounts",
+        "start_page": 447,
+        "end_page": 474,
+        "subheadings": [
+          {
+            "title": "Allowing Users to Enter Data",
+            "page": 448
+          },
+          {
+            "title": "Setting Up User Accounts",
+            "page": 459
+          },
+          {
+            "title": "Allowing Users to Own Their Data",
+            "page": 466
+          },
+          {
+            "title": "Summary",
+            "page": 474
+          }
+        ],
+        "page_span": 28
+      },
+      {
+        "part": null,
+        "title": "Chapter 20: Styling and Deploying an App",
+        "start_page": 475,
+        "end_page": 548,
+        "subheadings": [
+          {
+            "title": "Styling Learning Log",
+            "page": 476
+          },
+          {
+            "title": "Deploying Learning Log",
+            "page": 486
+          },
+          {
+            "title": "Summary",
+            "page": 501
+          },
+          {
+            "title": "Python on Windows",
+            "page": 505
+          },
+          {
+            "title": "Python on macOS",
+            "page": 507
+          },
+          {
+            "title": "Python on Linux",
+            "page": 508
+          },
+          {
+            "title": "Python Keywords and Built-in Functions",
+            "page": 509
+          },
+          {
+            "title": "Customizing Sublime Text Settings",
+            "page": 512
+          },
+          {
+            "title": "Other Text Editors and IDEs",
+            "page": 513
+          },
+          {
+            "title": "First Steps",
+            "page": 517
+          },
+          {
+            "title": "Searching Online",
+            "page": 519
+          },
+          {
+            "title": "Internet Relay Chat",
+            "page": 520
+          },
+          {
+            "title": "Slack",
+            "page": 521
+          },
+          {
+            "title": "Discord",
+            "page": 522
+          },
+          {
+            "title": "Installing Git",
+            "page": 524
+          },
+          {
+            "title": "Making a Project",
+            "page": 524
+          },
+          {
+            "title": "Ignoring Files",
+            "page": 525
+          },
+          {
+            "title": "Initializing a Repository",
+            "page": 525
+          },
+          {
+            "title": "Checking the Status",
+            "page": 525
+          },
+          {
+            "title": "Adding Files to the Repository",
+            "page": 526
+          },
+          {
+            "title": "Making a Commit",
+            "page": 526
+          },
+          {
+            "title": "Checking the Log",
+            "page": 527
+          },
+          {
+            "title": "The Second Commit",
+            "page": 527
+          },
+          {
+            "title": "Reverting a Change",
+            "page": 528
+          },
+          {
+            "title": "Checking Out Previous Commits",
+            "page": 529
+          },
+          {
+            "title": "Deleting the Repository",
+            "page": 531
+          }
+        ],
+        "page_span": 74
+      }
+    ]
+  }
+]

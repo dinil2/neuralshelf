@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-elevated: #eef2f7;
+  --border: #d7e0eb;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0d9488;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(13, 148, 136, 0.12);
+  --highlight: #b45309;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+
+.dark {
+  --bg: #0b0f14;
+  --surface: #121923;
+  --surface-elevated: #182230;
+  --border: #1e2937;
+  --text: #e8eef5;
+  --muted: #8a97a8;
+  --accent: #2dd4bf;
+  --accent-fg: #0b0f14;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --highlight: #f5b642;
+  --success: #4ade80;
+  --danger: #f87171;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+.dyslexia-font {
+  font-family: "Comic Sans MS", "Verdana", "Inter", sans-serif !important;
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+}
+
+/* Subtle notebook card hover glow */
+.ns-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.125rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ns-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: 0 0 28px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
